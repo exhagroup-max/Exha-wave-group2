@@ -1,3 +1,2623 @@
 <!DOCTYPE html>
-<!-- ...copy paste dari file yang sudah Anda lampirkan (exha 2.html)... -->
-<!-- Jika Anda ingin versi terbaru atau sudah diedit, bisa upload file ke chat ini, saya akan bantu editkan -->
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jasa Marketing Online & Buzzer Profesional</title>
+    <!-- Memuat Tailwind CSS dari CDN untuk styling utility-first -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Font Awesome dari CDN untuk ikon-ikon yang menarik -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <style>
+        /* Menggunakan font Inter dari Google Fonts untuk konsistensi tipografi */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scroll behavior untuk smooth scrolling antar bagian halaman */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Gaya untuk header yang lengket (sticky) saat menggulir halaman */
+        .sticky-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000; /* Memastikan header tetap di atas konten lain */
+            animation: slideDown 0.3s ease-out; /* Animasi sederhana saat header muncul */
+        }
+
+        /* Keyframe untuk animasi slide down pada header */
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        /* Gaya untuk animasi teks bergerak di navigasi saat hover */
+        .nav-link-animated {
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: middle; /* Sejajarkan dengan pemisah */
+        }
+
+        .nav-link-animated span {
+            display: block;
+            transform: translateY(0);
+            transition: transform 0.3s ease-out;
+        }
+
+        .nav-link-animated:hover span {
+            transform: translateY(-100%); /* Geser teks asli ke atas */
+        }
+
+        .nav-link-animated::before {
+            content: attr(data-text); /* Menggunakan atribut data-text untuk kloning teks */
+            position: absolute;
+            top: 100%; /* Mulai dari bawah teks asli */
+            left: 0;
+            width: 100%;
+            display: block;
+            transform: translateY(0);
+            transition: transform 0.3s ease-out;
+        }
+
+        .nav-link-animated:hover::before {
+            transform: translateY(-100%); /* Geser kloning teks ke atas */
+        }
+
+        /* Gaya pemisah pada navigasi (sekarang mungkin tidak diperlukan jika menu hamburger selalu aktif) */
+        .nav-separator {
+            margin: 0 1rem; /* Sesuaikan jarak */
+            color: rgba(255, 255, 255, 0.7); /* Warna yang lebih terang untuk pemisah */
+        }
+
+        /* Gaya untuk link navigasi yang sedang aktif */
+        .nav-link.active {
+            font-weight: bold; /* Menebalkan teks */
+            color: #fcd34d; /* Warna kuning (contoh: Tailwind yellow-300) */
+        }
+
+        /* Gaya untuk bagian Beranda (Hero Section) dengan gambar latar belakang */
+        #beranda {
+            /* URL gambar latar belakang yang diperbarui */
+            background-image: url('https://live.staticflickr.com/65535/54618514767_e0a30bbd83_c.jpg');
+            background-size: cover; /* Memastikan gambar mencakup seluruh area */
+            background-position: center; /* Posisikan gambar di tengah */
+            background-repeat: no-repeat; /* Jangan ulangi gambar */
+            color: white; /* Pastikan teks tetap terbaca */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5); /* Tambahkan shadow agar teks lebih menonjol */
+            min-height: 550px; /* Atur tinggi minimal untuk section ini. Sesuaikan nilai ini */
+            display: flex; /* Gunakan flexbox untuk memposisikan konten di tengah */
+            align-items: center; /* Pusatkan konten secara vertikal */
+            justify-content: center; /* Pusatkan konten secara horizontal */
+        }
+
+        /* Definisi keyframes untuk animasi masuk (fade in and up) */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px); /* Mulai dari sedikit di bawah */
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0); /* Berakhir di posisi normal */
+            }
+        }
+
+        /* Gaya dasar untuk elemen yang akan dianimasikan - awalnya tidak terlihat dan sedikit bergeser */
+        .animated-content {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out; /* Transisi untuk reset cepat */
+        }
+
+        /* Gaya ketika elemen aktif (masuk ke viewport) - terapkan animasi */
+        .animated-content.animated-active {
+            animation: fadeInUp 1s ease-out forwards; /* Durasi 1 detik, tetap di posisi akhir */
+            animation-delay: var(--animation-delay, 0s); /* Gunakan custom property untuk delay */
+            opacity: 0; /* Pastikan mulai dari 0 opacity */
+        }
+        
+        /* Pastikan elemen anak di dalam .service-card juga tidak direset animasinya */
+        .service-card .animated-content.animated-active {
+            animation: fadeInUp 1s ease-out forwards; /* Durasi 1 detik, tetap di posisi akhir */
+            animation-delay: var(--animation-delay, 0s); /* Gunakan custom property untuk delay */
+            opacity: 0; /* Pastikan mulai dari 0 opacity */
+        }
+
+        /* Gaya untuk bagian Layanan dengan warna latar belakang yang cocok */
+        #layanan {
+            background-color: #eff6ff; /* Warna biru muda yang lembut (Tailwind blue-50) */
+        }
+
+        /* Gaya untuk bagian Tentang Kami dengan warna latar belakang yang cocok */
+        #tentang {
+            background-color: #f9fafb; /* Warna abu-abu sangat muda yang netral (Tailwind gray-50) */
+        }
+
+        /* Gaya untuk bagian Kontak dengan warna latar belakang yang cocok */
+        #kontak {
+            /* Menghilangkan background-image dan menggunakan background-color */
+            background-color: #eef2ff; /* Warna ungu muda yang lembut (Tailwind indigo-50) */ 
+            background-size: cover;
+            background-position: center;
+            color: #333; /* Pastikan teks tetap terbaca */
+        }
+
+        /* Gaya untuk kartu layanan dengan background image placeholder */
+        .service-card {
+            background-color: #ffffff; /* Default background untuk memastikan teks terbaca jelas */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative; /* Penting untuk pseudo-element overlay */
+            overflow: hidden; /* Memastikan background tidak keluar dari sudut bulat */
+            padding-bottom: 2rem; /* Tambahkan padding bawah agar konten tidak terlalu mepet */
+            transition: all 0.3s ease-in-out; /* Transisi halus untuk semua perubahan */
+            transform: translateY(0); /* Pastikan posisi awal untuk transform */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06); /* Shadow default */
+        }
+
+        /* Efek hover yang ditingkatkan untuk service-card */
+        .service-card:hover {
+            transform: translateY(-8px) scale(1.02); /* Naikkan dan sedikit perbesar pada hover */
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05); /* Shadow lebih kuat pada hover */
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.2); /* Overlay gelap transparan */
+            z-index: 1; /* Di atas gambar, di bawah konten */
+        }
+
+        /* Memastikan konten kartu berada di atas overlay */
+        .service-card > *:not(.service-card::before) {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Contoh background-image placeholder untuk setiap kartu layanan */
+        .service-card:nth-child(1) { 
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/TikTok_logo.png/800px-TikTok_logo.png');
+            background-size: 50%; /* Make the logo not too large */
+            background-position: center;
+            background-repeat: no-repeat;
+        } 
+        .service-card:nth-child(1)::before {
+            background-color: rgba(0, 0, 0, 0.4); /* Stronger overlay for TikTok logo background */
+        }
+        .service-card:nth-child(2) { 
+            background-image: url('https://placehold.co/400x300/fce7f3/ec4899?text=Jasa+Buzzer'); 
+        } 
+        .service-card:nth-child(3) { 
+            background-image: url('https://placehold.co/400x300/dcfce7/4ade80?text=Web+Dev'); 
+        } 
+        .service-card:nth-child(4) { 
+            background-image: url('https://placehold.co/400x300/fffbeb/facc15?text=Konsultan'); 
+        } 
+        .service-card:nth-child(5) { 
+            background-image: url('https://placehold.co/400x300/f3e8ff/a855f7?text=Konten+Visual'); 
+        }
+
+        /* Gaya untuk pembungkus gulir horizontal */
+        .service-card .scroll-wrapper {
+            overflow-x: hidden; /* Sembunyikan scrollbar native karena kita pakai tombol */
+            overflow-y: hidden; /* Pastikan tidak ada gulir vertikal di wrapper */
+            width: 100%;
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 0.75rem; /* Padding internal wrapper */
+            border-radius: 0.5rem;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: inset 0 0 7px rgba(0,0,0,0.15);
+            max-height: 250px; /* Tinggi maksimal area yang dapat digulir */
+            scroll-behavior: smooth; /* Untuk efek gulir halus saat tombol ditekan */
+            -webkit-overflow-scrolling: touch; /* Untuk gulir yang lebih baik di perangkat sentuh */
+        }
+
+        /* Gaya untuk konten UL di dalam kartu layanan */
+        .service-card ul {
+            display: flex; /* Menggunakan Flexbox untuk tata letak horizontal */
+            flex-wrap: nowrap; /* Memastikan item daftar tetap dalam satu baris */
+            padding: 0; /* Hapus padding default UL */
+            margin: 0; /* Hapus margin default UL */
+            list-style: none; /* Hapus bullet point */
+            width: max-content; /* Biarkan UL mengambil lebar sebanyak yang dibutuhkan oleh item LI */
+            height: 100%; /* Mengambil tinggi penuh dari scroll-wrapper */
+            align-items: stretch; /* Memastikan item LI meregang memenuhi tinggi UL */
+            gap: 1rem; /* Jarak antar item LI */
+        }
+
+        /* Gaya untuk setiap LI di dalam UL horizontal */
+        .service-card ul li {
+            flex-shrink: 0; /* Mencegah item menyusut */
+            min-width: 280px; /* Lebar minimum yang lebih kecil untuk memaksa gulir */
+            flex-basis: 0; /* Penting untuk item flex agar dapat menyusut/berkembang dengan benar */
+            flex-grow: 1; /* Izinkan item untuk berkembang */
+            height: auto; /* Memungkinkan tinggi item menyesuaikan konten */
+            min-height: 100%; /* Memastikan item setidaknya mengisi tinggi UL */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* Konten sejajar di bagian atas */
+            align-items: flex-start;
+            padding: 1rem;
+            background-color: rgba(240, 240, 240, 0.7);
+            border-radius: 0.3rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            white-space: normal; /* Memungkinkan teks di dalam LI membungkus ke baris baru */
+            line-height: 1.5;
+            text-align: left; /* Memastikan teks rata kiri di dalam setiap item */
+        }
+        /* Responsiveness for list items to show more items on larger screens */
+        @media (min-width: 640px) { /* Small screens and up */
+            .service-card ul li {
+                min-width: calc(50% - 0.5rem); /* Two items side-by-side with gap */
+            }
+        }
+        @media (min-width: 1024px) { /* Large screens and up */
+            .service-card ul li {
+                min-width: calc(33.33% - 0.66rem); /* Three items side-by-side with gap */
+            }
+        }
+
+
+        /* Styling untuk tombol navigasi (seperti Back to Top Button) */
+        button[aria-label="Kembali ke atas"] {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: #3b82f6; /* Tailwind blue-500 */
+            color: white;
+            padding: 1rem 1.25rem;
+            border-radius: 9999px; /* Full rounded */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+            opacity: 0; /* Awalnya tersembunyi */
+            visibility: hidden;
+            z-index: 999;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        button[aria-label="Kembali ke atas"].show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        button[aria-label="Kembali ke atas"].hide {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        button[aria-label="Kembali ke atas"]:hover {
+            background-color: #2563eb; /* Tailwind blue-600 */
+            transform: translateY(-2px);
+        }
+
+        /* Styling untuk tombol Prev/Next pada kartu layanan */
+        .service-slide-button {
+            background-color: #4f46e5; /* Indigo-600 */
+            color: white;
+            padding: 0.75rem 1rem; /* Slightly larger padding for better touch target */
+            border-radius: 0.5rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem; /* Larger icon size */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .service-slide-button:hover:not(:disabled) {
+            background-color: #4338ca; /* Indigo-700 */
+            transform: translateY(-1px);
+        }
+
+        .service-slide-button:disabled {
+            background-color: #d1d5db; /* Gray-300 */
+            color: #6b7280; /* Gray-500 */
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        /* Styling for the new Cart button within service cards */
+        .cart-button {
+            background-color: #10b981; /* Tailwind emerald-500 */
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem; /* Consistent padding with other main CTAs */
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: fit-content;
+            margin-top: 1.5rem; /* Space from prev/next buttons */
+            text-decoration: none;
+            font-size: 1rem; /* Standard font size */
+        }
+
+        .cart-button:hover {
+            background-color: #059669; /* Tailwind emerald-600 */
+            transform: translateY(-2px);
+        }
+
+        /* Styling untuk tombol ORDER NOW! (sekarang main-cta-button) */
+        .main-cta-button {
+            background-color: #10b981; /* Tailwind emerald-500 */
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            display: flex; /* Menggunakan flex untuk ikon dan teks */
+            align-items: center; /* Pusatkan ikon dan teks secara vertikal */
+            justify-content: center; /* Pusatkan ikon dan teks secara horizontal */
+            width: fit-content; /* Sesuaikan lebar dengan konten */
+            margin: 1.5rem auto 0 auto; /* Tengah secara horizontal, jarak dari atas */
+            text-decoration: none; /* Hapus underline jika itu tag <a> */
+            font-size: 0.9rem; /* Ukuran font disesuaikan agar sama dengan .slide-button */
+        }
+
+        .main-cta-button:hover {
+            background-color: #059669; /* Tailwind emerald-600 */
+            transform: translateY(-2px);
+        }
+
+        /* Menghapus CSS slider lama yang tidak digunakan */
+        .slider-container,
+        .slider-wrapper,
+        .slider-nav-button {
+            display: none !important; /* Sembunyikan elemen slider lama secara paksa */
+        }
+
+        /* Style for no search results message */
+        #noSearchResults {
+            display: none; /* Hidden by default */
+            margin-top: 2rem;
+            font-size: 1.5rem;
+            color: #ef4444; /* Tailwind red-500 */
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* Style for voice search button positioning */
+        .voice-search-button {
+            position: absolute;
+            right: 2.2rem; /* Adjusted right position */
+            top: 50%;
+            transform: translateY(-50%);
+            color: #555;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0.25rem;
+            transition: color 0.2s ease;
+            font-size: 1rem; /* Ukuran ikon */
+        }
+
+        .voice-search-button:hover {
+            color: #3b82f6; /* Warna hover */
+        }
+        .voice-search-button.recording {
+            color: #ef4444; /* Warna merah saat merekam */
+            animation: pulse 1s infinite alternate; /* Animasi berdenyut */
+        }
+
+        @keyframes pulse {
+            from {
+                transform: translateY(-50%) scale(1);
+            }
+            to {
+                transform: translateY(-50%) scale(1.1);
+            }
+        }
+
+        /* Styling untuk Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            left: 20px; /* Posisi di kiri bawah */
+            background-color: #25d366; /* Warna hijau WhatsApp */
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: transform 0.3s ease-in-out, background-color 0.3s ease;
+            text-decoration: none; /* Hilangkan underline */
+        }
+
+        .whatsapp-float:hover {
+            background-color: #1da851; /* Warna hijau sedikit lebih gelap saat hover */
+            transform: scale(1.1); /* Efek membesar saat hover */
+        }
+
+        /* Styling untuk FAQ Interaktif (Accordion) */
+        .faq-item {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1rem;
+            overflow: hidden; /* Penting untuk transisi pada detail/summary */
+        }
+
+        .faq-item summary {
+            font-weight: 600;
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            list-style: none; /* Sembunyikan marker default */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #374151; /* Gray-700 */
+            transition: background-color 0.2s ease;
+        }
+
+        .faq-item summary:hover {
+            background-color: #f3f4f6; /* Gray-100 */
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none; /* Sembunyikan marker default di WebKit */
+        }
+
+        .faq-item summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            line-height: 1;
+            margin-left: 1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .faq-item[open] summary::after {
+            content: '-';
+            transform: rotate(0deg); /* Tidak ada rotasi jika content adalah '-' */
+        }
+
+        .faq-item[open] summary {
+            background-color: #e5e7eb; /* Gray-200 saat terbuka */
+        }
+
+        .faq-item .faq-content {
+            padding: 0.5rem 1.5rem 1.25rem 1.25rem;
+            color: #4b5563; /* Gray-600 */
+            line-height: 1.6;
+            border-top: 1px solid #e5e7eb; /* Garis pemisah */
+        }
+
+        /* Styling untuk highlight pencarian */
+        mark.highlight {
+            background-color: #fcd34d; /* Warna kuning terang dari Tailwind yellow-300 */
+            color: black; /* Mengubah warna teks highlight menjadi hitam */
+            padding: 0 0.2em;
+            border-radius: 0.2em;
+        }
+
+        /* Styling untuk suggestion box */
+        #searchResultsSuggestions {
+            max-height: 200px; /* Batasi tinggi agar tidak terlalu panjang */
+            overflow-y: auto; /* Aktifkan scroll jika melebihi tinggi */
+            border-top: none;
+            padding: 0.5rem 0;
+            z-index: 100; /* Pastikan di atas konten lain */
+            background-color: white; /* Pastikan latar belakang putih */
+            border: 1px solid #e5e7eb; /* Border abu-abu terang */
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        #searchResultsSuggestions div {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            color: black; /* Mengubah warna teks saran menjadi hitam */
+        }
+
+        #searchResultsSuggestions div:hover {
+            background-color: #f3f4f6; /* Tailwind gray-100 */
+        }
+
+        #aiResponseContainer {
+            min-height: 60px; /* Biarkan sedikit ruang bahkan saat kosong */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Gaya untuk menu overlay navigasi (hamburger menu) - Diperbarui */
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 280px; /* Lebar menu yang lebih kecil */
+            height: 100vh; /* Mengambil seluruh tinggi viewport */
+            background-color: rgb(30 64 175); /* Tailwind blue-800 */
+            z-index: 1050; /* Lebih tinggi dari header */
+            transform: translateX(100%); /* Sembunyikan di luar layar ke kanan */
+            transition: transform 0.4s ease-out, opacity 0.4s ease-out, visibility 0.4s ease-out; /* Transisi halus */
+            display: flex; /* Gunakan flex untuk menempatkan konten */
+            flex-direction: column; /* Susun item secara vertikal */
+            padding: 1.5rem; /* Padding di dalam kotak menu */
+            border-bottom-left-radius: 1rem; /* Sudut membulat di kiri bawah */
+            /* Riasan di setiap ujung kotak: subtle inner shadow */
+            box-shadow: -8px 0 20px rgba(0,0,0,0.5), inset 0 0 15px rgba(255,255,255,0.05);
+            opacity: 0; /* Mulai dengan opacity 0 */
+            visibility: hidden; /* Sembunyikan sepenuhnya dari interaksi */
+            overflow-y: auto; /* Aktifkan scroll jika konten melebihi tinggi */
+        }
+
+        .nav-overlay.open {
+            transform: translateX(0); /* Geser ke tampilan */
+            opacity: 1; /* Tampilkan */
+            visibility: visible; /* Aktifkan interaksi */
+        }
+
+        .nav-overlay nav {
+            width: 100%; /* Pastikan nav mengambil lebar penuh overlay */
+        }
+
+        .nav-overlay ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: left; /* Rata kiri untuk item menu */
+        }
+
+        .nav-overlay ul li {
+            margin: 1rem 0; /* Jarak antar item menu */
+        }
+
+        .nav-overlay ul li a {
+            color: white;
+            font-size: 1.5rem; /* Ukuran teks lebih kecil, cocok untuk kotak */
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.3s ease, transform 0.3s ease, border-bottom 0.3s ease; /* Tambah transisi border-bottom */
+            display: block; /* Agar link mengambil seluruh lebar li */
+            padding: 0.5rem 0; /* Padding agar area klik lebih besar */
+            border-bottom: 2px solid transparent; /* Garis bawah transparan default */
+        }
+
+        .nav-overlay ul li a:hover {
+            color: #fcd34d; /* Warna kuning saat hover */
+            transform: translateX(5px); /* Efek geser sedikit ke kanan saat hover */
+            border-color: #fcd34d; /* Warna garis bawah saat hover */
+        }
+
+        /* Styling untuk subtle background logo di dalam overlay */
+        .nav-overlay .logo-background {
+            position: absolute;
+            inset: 0; /* Menutupi seluruh area overlay */
+            background-image: url('https://live.staticflickr.com/65535/54619613798_80c211cea7_c.jpg');
+            background-size: 80%; /* Ukuran logo, disesuaikan agar tidak terlalu besar */
+            background-repeat: no-repeat;
+            background-position: center; /* Posisikan logo di tengah */
+            opacity: 0.08; /* Opasitas yang sangat rendah agar tidak mendominasi */
+            filter: grayscale(100%) brightness(150%); /* Membuat logo monokrom dan sedikit lebih cerah */
+            z-index: -1; /* Pastikan di belakang konten */
+        }
+
+        /* Tombol tutup untuk menu overlay - Diperbarui */
+        .close-menu-button {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 1060;
+            transition: transform 0.2s ease;
+        }
+
+        .close-menu-button:hover {
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        /* Sembunyikan tautan navigasi standar di dalam header (jika ada) */
+        header nav {
+            display: none;
+        }
+
+        /* Tampilkan tombol hamburger */
+        .hamburger-button {
+            display: block;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 1010;
+            transition: transform 0.2s ease;
+        }
+        .hamburger-button:hover {
+            transform: scale(1.1);
+        }
+
+        /* Sesuaikan layout header untuk hamburger */
+        @media (min-width: 768px) {
+            .hamburger-button {
+            }
+        }
+
+        /* Animasi masuk untuk item menu */
+        .nav-overlay ul li.menu-item {
+            opacity: 0;
+            transform: translateX(20px);
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+        }
+
+        .nav-overlay.open ul li.menu-item {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Penundaan animasi berurutan */
+        .nav-overlay.open ul li.menu-item:nth-child(1) { transition-delay: 0.1s; }
+        .nav-overlay.open ul li.menu-item:nth-child(2) { transition-delay: 0.15s; }
+        .nav-overlay.open ul li.menu-item:nth-child(3) { transition-delay: 0.2s; }
+        .nav-overlay.open ul li.menu-item:nth-child(4) { transition-delay: 0.25s; }
+        .nav-overlay.open ul li.menu-item:nth-child(5) { transition-delay: 0.3s; }
+        
+        /* Gaya baru untuk judul bagian dengan kotak dan garis bawah */
+        .section-heading-box {
+            display: inline-block;
+            background-color: #e0f7fa;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-bottom: 3px solid #0288d1;
+            margin-bottom: 1.5rem;
+            color: #0288d1;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        /* Style for social media icons (always has a border-bottom now) */
+        .social-icon-link {
+            transition: transform 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+            margin: 0 0.75rem;
+            font-size: 1.8rem;
+            color: #4b5563;
+            display: inline-flex;
+            align-items: center;
+            padding-bottom: 3px;
+            border-bottom: 2px solid rgba(75, 85, 99, 0.4);
+        }
+
+        .social-icon-link:hover {
+            transform: scale(1.1);
+            border-color: currentColor;
+        }
+
+        /* Warna spesifik untuk setiap ikon saat hover */
+        .social-icon-link.instagram:hover { color: #E4405F; }
+        .social-icon-link.tiktok:hover { color: #000000; }
+        .social-icon-link.x:hover { color: #000000; }
+        .social-icon-link.linktree:hover { color: #4BCC7D; }
+        .social-icon-link.linkedin:hover { color: #0077B5; }
+
+        /* New CSS for game icon click animation */
+        @keyframes gameClickPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        .game-icon-link-animated.clicked {
+            animation: gameClickPop 0.3s ease-out;
+        }
+
+        /* Responsive adjustments for header layout */
+        @media (max-width: 767px) {
+            header {
+                flex-direction: column;
+                align-items: center;
+                padding: 1rem;
+            }
+            header .flex-grow-spacer {
+                display: none;
+            }
+            .search-input-container {
+                width: 100%;
+                margin: 1rem 0;
+                order: 3;
+            }
+            .hamburger-button {
+                order: 2;
+                margin-left: auto;
+            }
+            .header-logo-title {
+                order: 1;
+                width: 100%;
+                justify-content: center;
+            }
+            .voice-search-button {
+                right: 2.2rem;
+            }
+             .search-input-container #searchButton {
+                right: 0.5rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            header {
+                flex-direction: row;
+                justify-content: flex-start;
+                align-items: center;
+            }
+            .search-input-container {
+                width: 20rem;
+                margin-left: auto;
+                margin-right: 1rem;
+            }
+            .hamburger-button {
+                margin-left: 0;
+            }
+            .search-input-container .voice-search-button {
+                right: 2.2rem;
+            }
+            .search-input-container #searchButton {
+                right: 0.5rem;
+            }
+        }
+
+        /* New styles for the game pop-ups */
+        .game-popup {
+            position: absolute;
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 0.75rem;
+            z-index: 100;
+            display: none; /* Initially hidden */
+            flex-direction: column;
+            white-space: nowrap;
+            opacity: 0; /* Initial opacity for fade-in */
+            transition: opacity 0.2s ease-out, transform 0.2s ease-out; /* Smooth transition */
+        }
+
+        .game-popup.show {
+            display: flex; /* Show the popup */
+            opacity: 1; /* Fade it in */
+        }
+
+        /* Positioning for the main game popup relative to gameIconContact */
+        #gameMainPopup {
+            right: calc(100% + 10px);
+            top: 50%;
+            /* Initial state, combined for translateY and scale */
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        #gameMainPopup.show {
+            transform: translateY(-50%) scale(1); /* Final state, combined */
+        }
+
+        /* Specific styling for sub-popups */
+        #subGamePopup, #moreFeaturesSubPopup {
+            position: absolute;
+            top: 0;
+            left: calc(100% + 10px);
+            min-width: 60px;
+            padding: 0.5rem;
+            align-items: center;
+            /* Initial state for entry animation for sub-popups relative to their parent container */
+            opacity: 0;
+            transform: translateY(10px); /* This will make them slide in from slightly below */
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out; /* Transition properties */
+        }
+
+        #subGamePopup.show, #moreFeaturesSubPopup.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animation for items within any shown game-popup */
+        /* These rules now apply to items within the sub-popups that are marked 'show' */
+        .game-popup.show .game-popup-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered entry for items in sub-popups */
+        #subGamePopup.show .game-popup-item:nth-child(1),
+        #moreFeaturesSubPopup.show .game-popup-item:nth-child(1) { transition-delay: 0.05s; }
+        #subGamePopup.show .game-popup-item:nth-child(2),
+        #moreFeaturesSubPopup.show .game-popup-item:nth-child(2) { transition-delay: 0.10s; }
+        #subGamePopup.show .game-popup-item:nth-child(3),
+        #moreFeaturesSubPopup.show .game-popup-item:nth-child(3) { transition-delay: 0.15s; }
+
+        /* General style for popup items */
+        .game-popup-item {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            color: #333;
+            width: 100%;
+            /* Initial state for entry animation */
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .game-popup-item:hover {
+            background-color: #f3f4f6;
+        }
+
+        .game-popup-item.clicked {
+            animation: gameClickPop 0.3s ease-out;
+        }
+
+        .game-popup-item i {
+            margin-right: 0.5rem;
+            font-size: 1.25rem;
+            /* Initial state for icon entry animation within popup item */
+            opacity: 0;
+            transform: translateY(5px);
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+        }
+        .game-popup-item span.pacman-icon { /* Specific for pacman span */
+            margin-right: 0.5rem;
+            font-size: 1.25rem;
+            opacity: 0;
+            transform: translateY(5px);
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+        }
+        
+        /* When popup item is shown, animate its icon/text */
+        .game-popup.show .game-popup-item i,
+        .game-popup.show .game-popup-item span.pacman-icon {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.1s; /* Slight delay for icon after item entry */
+        }
+
+        /* Underline styles for text labels */
+        .popup-item-label {
+            text-decoration: underline;
+            text-decoration-color: transparent; /* Initially transparent */
+            transition: text-decoration-color 0.2s ease;
+        }
+        .game-popup-item:hover .popup-item-label {
+            text-decoration-color: currentColor; /* Show underline on hover */
+        }
+
+        /* Underline styles for icons in sub-popups */
+        .game-popup-item i, .game-popup-item span.pacman-icon {
+            text-decoration: underline;
+            text-decoration-color: transparent; /* Initially transparent */
+            transition: text-decoration-color 0.2s ease;
+        }
+        .game-popup-item:hover i, .game-popup-item:hover span.pacman-icon {
+            text-decoration-color: currentColor; /* Show underline on hover */
+        }
+
+        /* Custom Pac-Man icon using SVG/Emoji for better control and no external images */
+        .pacman-icon {
+            color: #facc15;
+        }
+        
+        .pacman-icon::before {
+            content: '🟡';
+            display: inline-block;
+            font-size: 1.25em;
+            line-height: 1;
+            vertical-align: -0.125em;
+        }
+
+        /* Custom Tic-Tac-Toe icon using Font Awesome or a combination of elements */
+        .tictactoe-icon {
+            color: #3b82f6; /* Blue color for Tic-Tac-Toe */
+        }
+        .sea-icon {
+            color: #1e88e5; /* Blue for sea */
+        }
+        .sun-icon {
+            color: #ffc107; /* Yellow for sun */
+        }
+        .radio-icon {
+            color: #7b1fa2; /* Purple for radio */
+        }
+
+        /* Keyframes for simple fade in for the main popup */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Styling for the Cart Modal Pop-up */
+        #cartModal {
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        #cartModal.hidden {
+            opacity: 0;
+            pointer-events: none; /* Disable interactions when hidden */
+        }
+
+        #cartModal.show > div { /* The actual modal content box */
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        #cartModal > div { /* Initial state for animation */
+            transform: translateY(20px); /* Start slightly below */
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 antialiased">
+    <!-- Bagian Header -->
+    <header id="main-header" class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-6 shadow-lg flex items-center">
+        <!-- Logo dan Judul (Kiri) -->
+        <div class="flex items-center space-x-4 header-logo-title">
+            <img src="https://live.staticflickr.com/65535/54619613798_80c211cea7_c.jpg" alt="exha" class="w-10 h-10 rounded-full shadow-md">
+            <h1 class="text-2xl font-bold rounded-lg px-3 py-1 bg-white text-blue-700 shadow-md">
+                EXHA BUZZER
+            </h1>
+        </div>
+
+        <div class="flex-grow flex-grow-spacer"></div> <!-- Spacer to push elements to the right -->
+
+        <!-- Kolom Pencarian (Tengah/Kanan) -->
+        <div class="relative flex items-center search-input-container">
+            <input type="text" id="searchInput" placeholder="Cari..." class="w-full pl-4 pr-16 py-2 rounded-full text-gray-800 bg-white focus:outline-none focus:ring-2 focus:ring-blue-300 shadow-inner">
+            <!-- Tombol Penelusuran Suara -->
+            <button id="voiceSearchButton" class="voice-search-button" aria-label="Penelusuran Suara">
+                <i class="fa-solid fa-microphone"></i>
+            </button>
+            <button id="searchButton" class="absolute right-0 top-0 mt-2 mr-3 text-gray-500 hover:text-blue-700 transition duration-200">
+                <i class="fa-solid fa-search"></i>
+            </button>
+            <!-- Container untuk saran pencarian -->
+            <div id="searchResultsSuggestions" class="absolute z-20 w-full bg-white border border-gray-300 rounded-lg shadow-lg mt-1 top-full hidden">
+                <!-- Suggestions will be populated here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Tombol Hamburger (Kanan) -->
+        <button id="hamburgerButton" class="hamburger-button ml-4" aria-label="Buka Menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- Overlay Navigasi (Menu Hamburger) -->
+    <div id="navOverlay" class="nav-overlay">
+        <!-- Subtil background logo -->
+        <div class="logo-background"></div>
+        <button id="closeMenuButton" class="close-menu-button" aria-label="Tutup Menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="text-center mb-6 mt-4"> <!-- Added mt-4 for top spacing -->
+            <img src="https://live.staticflickr.com/65535/54619613798_80c211cea7_c.jpg" alt="EXHA BUZZER Logo" class="w-10 h-10 mx-auto mb-2 rounded-full shadow-md"> <!-- Reduced size to w-10 h-10 -->
+            <h2 class="text-white text-base font-bold">EXHA BUZZER</h2> <!-- Reduced font size to text-base -->
+        </div>
+        <nav class="flex-grow"> <!-- Added flex-grow to make nav take available space -->
+            <ul class="pt-4"> <!-- Added pt-4 for spacing after title/logo -->
+                <li class="menu-item"><a href="#beranda" class="nav-link nav-link-animated" data-text="Beranda"><span>Beranda</span></a></li>
+                <li class="menu-item"><a href="#layanan" class="nav-link nav-link-animated" data-text="Layanan"><span>Layanan</span></a></li>
+                <li class="menu-item"><a href="#tentang" class="nav-link nav-link-animated" data-text="Tentang Kami"><span>Tentang Kami</span></a></li>
+                <li class="menu-item"><a href="#faq" class="nav-link nav-link-animated" data-text="FAQ"><span>FAQ</span></a></li>
+                <li class="menu-item"><a href="#kontak" class="nav-link nav-link-animated" data-text="Kontak"><span>Kontak</span></a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Bagian Hero (Beranda) -->
+    <section id="beranda" class="py-20 text-center shadow-lg relative overflow-hidden animated-section">
+        <div class="container mx-auto px-4 z-10 relative">
+            <h2 class="text-5xl font-extrabold mb-6 animated-content" style="--animation-delay: 0.2s;">
+                Tingkatkan Bisnis Anda <br class="hidden sm:inline"> dengan Strategi Digital Tepat!
+            </h2>
+            <p class="text-xl mb-10 max-w-3xl mx-auto animated-content" style="--animation-delay: 0.4s;">
+                Kami hadir untuk membantu bisnis Anda berkembang melalui layanan marketing online dan buzzer yang efektif dan terukur.
+            </p>
+            <!-- === PERUBAHAN DIMULAI DI SINI === -->
+            <a href="https://wa.me/6285799428700" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition duration-300 hover:scale-105 animated-content" style="--animation-delay: 0.6s;">
+                Konsultasi Gratis Sekarang!
+                <i class="fa-brands fa-whatsapp ml-2"></i>
+            </a>
+            <!-- === PERUBAHAN BERAKHIR DI SINI === -->
+        </div>
+    </section>
+
+    <!-- Bagian Layanan -->
+    <section id="layanan" class="py-20 animated-section">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold text-blue-700 mb-12 animated-content section-heading-box" style="--animation-delay: 0s;">Layanan Kami</h2>
+
+            <!-- Grid Container untuk kartu layanan -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Kartu Layanan TikTok (sebelumnya Marketing Online) -->
+                <div class="service-card p-8 rounded-xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 hover:scale-102 animated-content" style="--animation-delay: 0.2s;">
+                    <!-- TikTok Logo Icon -->
+                    <i class="fa-brands fa-tiktok text-6xl text-white mb-6"></i>
+                    <h3 class="text-3xl font-semibold text-white mb-4">TIKTOK</h3>
+                    <!-- Wrapper untuk konten yang digulir horizontal -->
+                    <div class="scroll-wrapper">
+                        <ul class="text-left text-lg text-gray-700">
+                            <li><p><strong>Optimasi SEO (Search Engine Optimization):</strong> Meningkatkan peringkat situs web Anda di hasil pencarian Google agar lebih mudah ditemukan oleh calon pelanggan. Ini mencakup riset kata kunci, optimasi on-page, pembangunan tautan berkualitas, dan analisis kompetitor untuk mendominasi pasar digital.</p></li>
+                            <li><p><strong>Manajemen Media Sosial & Konten:</strong> Mengelola akun media sosial Anda secara profesional, membuat strategi konten yang menarik, dan menjadwalkan postingan secara teratur untuk membangun komunitas online yang kuat dan interaktif.</p></li>
+                            <li><p><strong>Iklan Digital (Google Ads, Facebook Ads, Instagram Ads):</strong> Merancang dan mengelola kampanye iklan berbayar yang ditargetkan di platform Google dan media sosial populer untuk menjangkau audiens yang relevan, meningkatkan lalu lintas, dan menghasilkan konversi.</p></li>
+                            <li><p><strong>Strategi Konten Marketing:</strong> Mengembangkan rencana konten yang komprehensif, mulai dari ideasi, pembuatan, hingga distribusi, untuk menarik, melibatkan, dan mempertahankan audiens Anda dengan informasi yang bernilai.</p></li>
+                            <li><p><strong>Analisis Data & Pelaporan:</strong> Melacak kinerja kampanye digital Anda secara detail, menganalisis data, dan menyediakan laporan yang jelas dan mudah dipahami untuk mengidentifikasi area peningkatan dan mengukur ROI.</p></li>
+                            <li><p><strong>Pemasaran Afiliasi:</strong> Membangun dan mengelola program afiliasi untuk memperluas jangkauan pemasaran Anda melalui kemitraan dengan pihak ketiga yang mempromosikan produk/layanan Anda.</p></li>
+                            <li><p><strong>Email Marketing:</strong> Merancang kampanye email yang personal dan efektif untuk membangun hubungan dengan pelanggan, mempromosikan produk, dan mendorong pembelian berulang.</p></li>
+                            <li><p><strong>Video Marketing:</strong> Membuat strategi dan produksi konten video yang menarik untuk platform seperti YouTube, TikTok, dan Instagram Reels guna meningkatkan brand awareness dan engagement.</p></li>
+                            <li><p><strong>Mobile Marketing:</strong> Mengembangkan strategi pemasaran yang berfokus pada perangkat seluler, termasuk optimasi mobile-friendly, iklan dalam aplikasi, dan SMS marketing.</p></li>
+                            <li><p><strong>Content Syndication:</strong> Mendistribusikan konten Anda ke platform pihak ketiga untuk memperluas jangkauan audiens Anda dan meningkatkan visibilitas merek.</p></li>
+                            <li><p><strong>Search Engine Marketing (SEM):</strong> Mengelola kampanye iklan berbayar di mesin pencari untuk mendapatkan visibilitas instan dan lalu lintas yang ditargetkan.</p></li>
+                            <li><p><strong>Public Relations (PR) Digital:</strong> Membangun citra positif dan mengelola reputasi online merek Anda melalui penempatan berita, artikel, dan ulasan di media digital.</p></li>
+                            <li><p><strong>Influencer Marketing:</strong> Mengidentifikasi, berinteraksi, dan berkolaborasi dengan influencer yang relevan untuk mempromosikan produk/layanan Anda kepada pengikut mereka yang luas.</p></li>
+                            <li><p><strong>Webinar & Online Events:</strong> Mengadakan webinar dan acara online interaktif untuk edukasi, promosi produk, atau membangun komunitas, serta mengelola pendaftaran dan partisipasi.</p></li>
+                            <li><p><strong>Reputation Management:</strong> Memantau dan mengelola persepsi publik terhadap merek Anda di ranah digital, merespons ulasan, dan menangani krisis reputasi.</p></li>
+                            <li><p><strong>Conversion Rate Optimization (CRO):</strong> Menganalisis perilaku pengguna di situs web Anda dan mengimplementasikan perubahan untuk meningkatkan persentase pengunjung yang melakukan tindakan yang diinginkan (misalnya, pembelian, pendaftaran).</p></li>
+                            <li><p><strong>A/B Testing Campaigns:</strong> Melakukan pengujian A/B pada elemen-elemen kampanye (misalnya, judul iklan, desain landing page) untuk menentukan versi mana yang paling efektif.</p></li>
+                            <li><p><strong>Market Research & Analysis:</strong> Melakukan penelitian mendalam tentang pasar target Anda, tren industri, dan perilaku konsumen untuk menginformasikan strategi pemasaran.</p></li>
+                            <li><p><strong>Competitive Analysis:</strong> Menganalisis strategi pemasaran pesaing Anda untuk mengidentifikasi peluang dan ancadaan, serta mengembangkan keunggulan kompetitif.</p></li>
+                            <li><p><strong>Customer Segmentation:</strong> Membagi basis pelanggan Anda menjadi kelompok-kelompok yang lebih kecil berdasarkan karakteristik atau perilaku untuk pemasaran yang lebih personal dan efektif.</p></li>
+                            <li><p><strong>Personalized Marketing:</strong> Menyesuaikan pesan pemasaran dan penawaran agar relevan secara individual untuk setiap pelanggan, meningkatkan keterlibatan dan konversi.</p></li>
+                            <li><p><strong>Marketing Automation Setup:</strong> Mengatur sistem otomatisasi pemasaran untuk merampingkan alur kerja, mengirim pesan yang relevan pada waktu yang tepat, dan mengelola prospek secara efisien.</p></li>
+                            <li><p><strong>CRM Integration:</strong> Mengintegrasikan sistem pemasaran Anda dengan perangkat lunak Manajemen Hubungan Pelasi (CRM) untuk melacak interaksi pelanggan dan mengoptimalkan strategi penjualan.</p></li>
+                            <li><p><strong>Lead Nurturing Campaigns:</strong> Mengembangkan serangkaian komunikasi (misalnya, email, konten) untuk membimbing prospek melalui perjalanan pembelian hingga mereka siap untuk dikonversi.</p></li>
+                            <li><p><strong>Customer Loyalty Programs:</strong> Merancang dan mengimplementasikan program loyalitas untuk menghargai pelanggan setia, mendorong pembelian berulang, dan meningkatkan nilai seumur hidup pelanggan.</p></li>
+                            <!-- Duplikasi konten untuk memastikan scroll aktif -->
+                            <li><p><strong>Optimasi SEO (Search Engine Optimization):</strong> Meningkatkan peringkat situs web Anda di hasil pencarian Google agar lebih mudah ditemukan oleh calon pelanggan. Ini mencakup riset kata kunci, optimasi on-page, pembangunan tautan berkualitas, dan analisis kompetitor untuk mendominasi pasar digital.</p></li>
+                            <li><p><strong>Manajemen Media Sosial & Konten:</strong> Mengelola akun media sosial Anda secara profesional, membuat strategi konten yang menarik, dan menjadwalkan postingan secara teratur untuk membangun komunitas online yang kuat dan interaktif.</p></li>
+                        </ul>
+                    </div>
+                    <div class="flex justify-between mt-6 px-4">
+                        <button class="prev-btn service-slide-button"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button class="next-btn service-slide-button"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <button class="cart-button mt-4 mx-auto block">
+                        <i class="fa-solid fa-cart-shopping mr-2"></i>
+                        Keranjang
+                    </button>
+                </div>
+                <!-- Kartu Layanan Jasa Buzzer & Influencer -->
+                <div class="service-card p-8 rounded-xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 hover:scale-102 animated-content" style="--animation-delay: 0.4s;">
+                    <i class="fa-solid fa-bullhorn text-6xl text-purple-500 mb-6"></i>
+                    <h3 class="text-3xl font-semibold text-purple-600 mb-4">Jasa Buzzer & Influencer</h3>
+                    <!-- Wrapper untuk konten yang digulir horizontal -->
+                    <div class="scroll-wrapper">
+                        <ul class="text-left text-lg text-gray-700">
+                            <li><p><strong>Campaign Influencer Marketing:</strong> Merencanakan dan melaksanakan kampanye pemasaran yang berkolaborasi dengan influencer untuk menjangkau audiens target secara autentik dan efektif. Kami membantu Anda menemukan influencer yang tepat dan mengelola seluruh proses kampanye dari awal hingga akhir.</p></li>
+                            <li><p><strong>Peningkatan Brand Awareness Cepat:</strong> Menggunakan jaringan buzzer dan influencer kami untuk secara cepat meningkatkan kesadaran merek Anda di platform digital, menciptakan percakapan dan buzz yang relevan di sekitar produk atau layanan Anda.</p></li>
+                            <li><p><strong>Meningkatkan Engagement Kampanye:</strong> Membantu kampanye pemasaran Anda mencapai tingkat interaksi yang lebih tinggi melalui aktivitas buzzer yang strategis, mendorong suka, komentar, dan berbagi yang organik dan terukur.</p></li>
+                            <li><p><strong>Manajemen Reputasi Online:</strong> Melindungi dan meningkatkan citra merek Anda di dunia maya dengan aktivitas positif yang dibangun oleh buzzer, serta mengatasi sentimen negatif secara proaktif dan efektif.</p></li>
+                            <li><p><strong>Viral Marketing & Trending Topics:</strong> Mengidentifikasi tren yang sedang berkembang dan menciptakan konten yang berpotensi viral, atau mendorong topik tertentu menjadi trending di media sosial dengan dukungan jaringan buzzer kami.</p></li>
+                            <li><p><strong>Micro-Influencer Outreach:</strong> Mengidentifikasi dan berkolaborasi dengan micro-influencer yang memiliki niche audiens yang sangat terlibat, seringkali menghasilkan tingkat konversi yang lebih tinggi.</p></li>
+                            <li><p><strong>Event Activation:</strong> Menciptakan buzz online seputar acara atau peluncuran Anda, baik fisik maupun virtual, dengan memastikan partisipasi dan liputan media sosial yang masif dari buzzer.</p></li>
+                            <li><p><strong>Brand Ambassador Program:</strong> Mengembangkan program duta merek jangka panjang dengan influencer terpilih untuk membangun hubungan yang lebih dalam dan promosi yang berkelanjutan.</p></li>
+                            <li><p><strong>User-Generated Content Campaigns:</strong> Mendorong pengguna untuk membuat dan berbagi konten tentang merek Anda, yang kemudian diperkuat oleh buzzer untuk jangkauan yang lebih luas.</p></li>
+                            <li><p><strong>Community Management:</strong> Membantu membangun dan mengelola komunitas online yang aktif dan positif di sekitar merek Anda, dengan dukungan buzzer untuk memoderasi dan memfasilitasi interaksi.</p></li>
+                            <li><p><strong>Partnership & Kolaborasi:</strong> Memfasilitasi kemitraan strategis antara merek Anda dan influencer atau entitas lain untuk kampanye bersama yang saling menguntungkan.</p></li>
+                            <li><p><strong>Product Launch Campaigns:</strong> Menciptakan antisipasi dan kegembiraan sebelum peluncuran produk baru, serta memastikan liputan yang luas dan reaksi positif saat produk diluncurkan.</p></li>
+                            <li><p><strong>Crisis Management:</strong> Menanggapi dan mengelola krisis PR online dengan cepat dan efektif, menggunakan jaringan buzzer untuk menyebarkan informasi yang benar dan mengembalikan sentimen positif.</p></li>
+                            <li><p><strong>Sentiment Analysis:</strong> Menganalisis percakapan online tentang merek Anda untuk memahami sentimen publik dan mengidentifikasi area yang perlu ditingkatkan.</p></li>
+                            <li><p><strong>Targeted Audience Engagement:</strong> Memastikan pesan Anda menjangkau segmen audiens yang paling relevan melalui penargetan yang presisi oleh buzzer dan influencer.</p></li>
+                            <li><p><strong>Feedback & Review Campaigns:</strong> Mendorong pelanggan untuk memberikan ulasan dan umpan balik positif di platform yang relevan, yang kemudian diperkuat oleh buzzer.</p></li>
+                            <li><p><strong>Offline Event Buzzing:</strong> Mengintegrasikan aktivitas online dengan acara fisik untuk menciptakan pengalaman merek yang holistik dan meningkatkan jangkauan.</p></li>
+                            <li><p><strong>Contest & Giveaway Management:</strong> Merencanakan dan mengelola kontes serta giveaway di media sosial, memanfaatkan buzzer untuk meningkatkan partisipasi dan viralitas.</p></li>
+                            <li><p><strong>Live Event Coverage:</strong> Menyediakan liputan langsung acara Anda di media sosial oleh buzzer dan influencer untuk meningkatkan visibilitas real-time.</p></li>
+                            <li><p><strong>Charity & Social Campaigns:</strong> Mendukung kampanye amal atau sosial yang sejalan dengan nilai merek Anda, memanfaatkan buzzer untuk meningkatkan kesadaran dan partisipasi publik.</p></li>
+                            <li><p><strong>E-commerce Traffic Generation:</strong> Mengarahkan lalu lintas yang relevan ke situs e-commerce Anda melalui promosi yang dilakukan oleh influencer dan buzzer, yang berpotensi meningkatkan penjualan.</p></li>
+                            <li><p><strong>App Download Campaigns:</strong> Mendorong unduhan aplikasi seluler Anda melalui promosi yang ditargetkan dan dukungan dari jaringan buzzer.</p></li>
+                            <li><p><strong>Online Survey Participation:</strong> Membantu meningkatkan partisipasi dalam survei online atau penelitian pasar Anda dengan mempromosikannya melalui jaringan influencer.</p></li>
+                            <!-- Duplikasi konten untuk memastikan scroll aktif -->
+                            <li><p><strong>Campaign Influencer Marketing:</strong> Merencanakan dan melaksanakan kampanye pemasaran yang berkolaborasi dengan influencer untuk menjangkau audiens target secara autentik dan efektif. Kami membantu Anda menemukan influencer yang tepat dan mengelola seluruh proses kampanye dari awal hingga akhir.</p</li>
+                            <li><p><strong>Peningkatan Brand Awareness Cepat:</strong> Menggunakan jaringan buzzer dan influencer kami untuk secara cepat meningkatkan kesadaran merek Anda di platform digital, menciptakan percakapan dan buzz yang relevan di sekitar produk atau layanan Anda.</p></li>
+                        </ul>
+                    </div>
+                    <div class="flex justify-between mt-6 px-4">
+                        <button class="prev-btn service-slide-button"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button class="next-btn service-slide-button"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <button class="cart-button mt-4 mx-auto block">
+                        <i class="fa-solid fa-cart-shopping mr-2"></i>
+                        Keranjang
+                    </button>
+                </div>
+                <!-- Kartu Layanan Pengembangan Website -->
+                <div class="service-card p-8 rounded-xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 hover:scale-102 animated-content" style="--animation-delay: 0.6s;">
+                    <i class="fa-solid fa-rocket text-6xl text-green-500 mb-6"></i>
+                    <h3 class="text-3xl font-semibold text-green-600 mb-4">Pengembangan Website</h3>
+                    <!-- Wrapper untuk konten yang digulir horizontal -->
+                    <div class="scroll-wrapper">
+                        <ul class="text-left text-lg text-gray-700">
+                            <li><p><strong>Pembuatan Website Landing Page:</strong> Mendesain dan membangun landing page yang menarik dan berkinerja tinggi yang dirancang khusus untuk kampanye pemasaran, dengan fokus pada konversi pengunjung menjadi prospek atau pelanggan.</p></li>
+                            <li><p><strong>Desain & Pengembangan E-commerce:</strong> Menciptakan toko online yang responsif, aman, dan mudah digunakan, lengkap dengan fitur keranjang belanja, integrasi pembayaran, dan manajemen produk, untuk memaksimalkan penjualan online Anda.</p></li>
+                            <li><p><strong>Website Perusahaan Profesional:</strong> Membangun situs web korporat yang mencerminkan citra profesional merek Anda, menyediakan informasi lengkap tentang perusahaan, layanan, dan kontak, serta dirancang untuk pengalaman pengguna yang optimal.</p></li>
+                            <li><p><strong>Optimasi Kecepatan Website:</strong> Meningkatkan kecepatan pemuatan situs web Anda untuk memastikan pengalaman pengguna yang cepat dan responsif, yang juga penting untuk SEO dan tingkat konversi.</p></li>
+                            <li><p><strong>Integrasi Sistem Pihak Ketiga:</strong> Menghubungkan situs web Anda dengan berbagai sistem eksternal seperti CRM, ERP, gateway pembayaran, dan platform pemasaran untuk alur kerja yang lebih efisien dan otomatisasi data.</p></li>
+                            <li><p><strong>Maintenance & Support:</strong> Menyediakan layanan pemeliharaan rutin, pembaruan keamanan, backup data, dan dukungan teknis untuk memastikan situs web Anda selalu berjalan lancar dan aman.</p></li>
+                            <li><p><strong>UI/UX Design:</strong> Mendesain antarmuka pengguna (UI) yang intuitif dan pengalaman pengguna (UX) yang menyenangkan untuk situs web Anda, memastikan navigasi yang mudah dan interaksi yang memuaskan bagi pengunjung.</p></li>
+                            <li><p><strong>API Development:</strong> Mengembangkan Antarmuka Pemrograman Aplikasi (API) kustom untuk memungkinkan komunikasi dan integrasi antara aplikasi dan sistem yang berbeda, memperluas fungsionalitas situs web Anda.</p></li>
+                            <li><p><strong>Database Management:</strong> Mendesain, mengelola, dan mengoptimalkan basis data situs web Anda untuk penyimpanan dan pengambilan data yang efisien dan aman.</p></li>
+                            <li><p><strong>Server Hosting & Domain Setup:</strong> Membantu Anda dalam pemilihan dan konfigurasi layanan hosting server yang handal, serta pendaftaran dan pengaturan domain situs web Anda.</p></li>
+                            <li><p><strong>Custom Web Applications:</strong> Mengembangkan aplikasi web yang disesuaikan sepenuhnya dengan kebutuhan bisnis unik Anda, dari sistem manajemen internal hingga platform interaktif untuk pelanggan.</p></li>
+                            <li><p><strong>Content Management Systems (CMS):</strong> Mengimplementasikan dan menyesuaikan CMS populer seperti WordPress, Joomla, atau Drupal, memungkinkan Anda mengelola konten situs web dengan mudah tanpa memerlukan keahlian teknis.</p></li>
+                            <li><p><strong>Website Security & Backup:</strong> Menerapkan langkah-langkah keamanan canggih untuk melindungi situs web Anda dari serangan siber, serta mengelola pencadangan data rutin untuk pemulihan cepat jika terjadi masalah.</p></li>
+                            <li><p><strong>Responsive Design Implementation:</strong> Memastikan situs web Anda berfungsi dan terlihat sempurna di semua perangkat, termasuk desktop, tablet, dan ponsel pintar, dengan desain yang responsif.</p></li>
+                            <li><p><strong>Performance Auditing:</strong> Melakukan audit menyeluruh terhadap kinerja situs web Anda, mengidentifikasi hambatan, dan memberikan rekomendasi untuk peningkatan kecepatan dan efisiensi.</p></li>
+                            <li><p><strong>Migration Services:</strong> Membantu migrasi situs web Anda dari platform lama ke platform baru dengan lancar, meminimalkan downtime dan memastikan integritas data.</p></li>
+                            <li><p><strong>GDPR & Privacy Compliance:</strong> Memastikan situs web Anda mematuhi peraturan privasi data global seperti GDPR, melindungi data pengguna, dan membangun kepercayaan.</p></li>
+                            <li><p><strong>Payment Gateway Integration:</strong> Mengintegrasikan berbagai gerbang pembayaran (misalnya, Midtrans, Doku, PayPal) ke toko online Anda untuk memfasilitasi transaksi yang aman dan mudah.</p></li>
+                            <li><p><strong>Shipping & Inventory Solutions:</strong> Mengimplementasikan solusi pengiriman dan manajemen inventaris ke toko online Anda untuk operasi e-commerce yang efisien.</p></li>
+                            <li><p><strong>CRM & ERP Integration:</strong> Mengintegrasikan situs web Anda dengan sistem CRM dan ERP untuk menyinkronkan data pelanggan dan operasi bisnis secara real-time.</p></li>
+                            <li><p><strong>Multilingual Website Support:</strong> Mengembangkan situs web yang mendukung berbagai bahasa untuk menjangkau audiens global atau regional yang lebih luas.</p></li>
+                            <li><p><strong>Accessibility Enhancements:</strong> Mengoptimalkan situs web Anda agar dapat diakses oleh individu dengan disabilitas, sesuai dengan standar aksesibilitas web.</p></li>
+                            <!-- Duplikasi konten untuk memastikan scroll aktif -->
+                            <li><p><strong>Pembuatan Website Landing Page:</strong> Mendesain dan membangun landing page yang menarik dan berkinerja tinggi yang dirancang khusus untuk kampanye pemasaran, dengan fokus pada konversi pengunjung menjadi prospek atau pelanggan.</p></li>
+                            <li><p><strong>Desain & Pengembangan E-commerce:</strong> Menciptakan toko online yang responsif, aman, dan mudah digunakan, lengkap dengan fitur keranjang belanja, integrasi pembayaran, dan manajemen produk, untuk memaksimalkan penjualan online Anda.</p></li>
+                        </ul>
+                    </div>
+                    <div class="flex justify-between mt-6 px-4">
+                        <button class="prev-btn service-slide-button"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button class="next-btn service-slide-button"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <button class="cart-button mt-4 mx-auto block">
+                        <i class="fa-solid fa-cart-shopping mr-2"></i>
+                        Keranjang
+                    </button>
+                </div>
+                <!-- Kartu Layanan Konsultan Strategi Digital -->
+                <div class="service-card p-8 rounded-xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 hover:scale-102 animated-content" style="--animation-delay: 0.8s;">
+                    <i class="fa-solid fa-lightbulb text-6xl text-yellow-500 mb-6"></i>
+                    <h3 class="text-3xl font-semibold text-yellow-600 mb-4">Konsultan Strategi Digital</h3>
+                    <!-- Wrapper untuk konten yang digulir horizontal -->
+                    <div class="scroll-wrapper">
+                        <ul class="text-left text-lg text-gray-700">
+                            <li><p><strong>Analisis Pasar & Kompetitor:</strong> Melakukan penelitian mendalam tentang tren pasar, perilaku konsumen, dan strategi pesaing untuk mengidentifikasi peluang dan ancadaan, serta memberikan dasar yang kuat untuk strategi digital Anda.</p></li>
+                            <li><p><strong>Perencanaan Strategi Digital Komprehensif:</strong> Mengembangkan rencana strategis yang holistik untuk mencapai tujuan bisnis Anda di dunia digital, mencakup semua aspek dari SEO hingga media sosial, email, dan iklan berbayar.</p></li>
+                            <li><p><strong>Workshop & Pelatihan Digital Marketing:</strong> Menyelenggarakan sesi workshop dan pelatihan yang disesuaikan untuk tim Anda, membekali mereka dengan pengetahuan dan keterampilan terbaru di berbagai bidang pemasaran digital.</p></li>
+                            <li><p><strong>Audit Kinerja Digital:</strong> Mengevaluasi kinerja saluran pemasaran digital Anda saat ini, mengidentifikasi kekuatan, kelemahan, dan area yang perlu ditingkatkan untuk memaksimalkan hasil.</p></li>
+                            <li><p><strong>Rekomendasi Peningkatan ROI:</strong> Memberikan rekomendasi strategis berdasarkan analisis data untuk meningkatkan pengembalian investasi (ROI) dari semua upaya pemasaran digital Anda.</p></li>
+                            <li><p><strong>Pengembangan Strategi Konten:</strong> Merancang strategi konten yang menarik dan relevan untuk setiap tahapan perjalanan pelanggan, memastikan pesan yang tepat disampaikan kepada audiens yang tepat.</p></li>
+                            <li><p><strong>Pelatihan Tim Internal:</strong> Melatih tim internal Anda tentang praktik terbaik digital marketing, alat, dan tren terbaru, memberdayakan mereka untuk mengambil alih dan mengelola kampanye dengan lebih efektif.</p></li>
+                            <li><p><strong>Customer Journey Mapping:</strong> Membuat peta perjalanan pelanggan untuk memahami interaksi pelanggan dengan merek Anda di berbagai titik sentuh digital, mengidentifikasi peluang untuk pengalaman yang lebih baik.</p></li>
+                            <li><p><strong>Digital Transformation Roadmaps:</strong> Membantu perusahaan merencanakan dan melaksanakan transformasi digital mereka, mengintegrasikan teknologi baru dan proses digital ke dalam operasi bisnis inti.</p></li>
+                            <li><p><strong>Technology Stack Consulting:</strong> Memberikan saran ahli tentang pemilihan dan implementasi teknologi pemasaran (MarTech stack) yang tepat untuk mendukung strategi digital Anda.</p></li>
+                            <li><p><strong>Performance Marketing Strategy:</strong> Mengembangkan strategi pemasaran yang berfokus pada hasil terukur (seperti CPA, ROAS), mengoptimalkan kampanye untuk mencapai target kinerja.</p></li>
+                            <li><p><strong>Brand Positioning Strategy:</strong> Membantu mendefinisikan dan mengkomunikasikan posisi unik merek Anda di pasar digital untuk membedakan diri dari pesaing.</p></li>
+                            <li><p><strong>Market Entry Strategy:</strong> Merancang strategi digital untuk peluncuran produk atau layanan baru di pasar baru, memastikan penetrasi yang efektif dan respons audiens yang positif.</p></li>
+                            <li><p><strong>Crisis Communication Planning:</strong> Mengembangkan rencana komunikasi digital yang cepat dan efektif untuk mengelola krisis reputasi dan melindungi citra merek Anda.</p></li>
+                            <li><p><strong>Innovation & Trend Analysis:</strong> Memantau tren digital terbaru dan inovasi teknologi untuk memastikan strategi Anda tetap relevan dan kompetitif.</p></li>
+                            <li><p><strong>Team Building & Skill Development:</strong> Membantu membangun tim pemasaran digital yang kuat dan mengembangkan keterampilan individu melalui pelatihan dan mentoring.</p></li>
+                            <li><p><strong>Budget Allocation & Optimization:</strong> Memberikan panduan tentang cara mengalokasikan anggaran pemasaran digital secara efektif di berbagai saluran dan mengoptimalkannya untuk hasil maksimal.</p></li>
+                            <li><p><strong>Cross-Channel Strategy:</strong> Mengembangkan strategi yang mengintegrasikan berbagai saluran digital untuk menciptakan pengalaman pelanggan yang mulus dan kohesif.</p></li>
+                            <li><p><strong>Analytics & Reporting Setup:</strong> Mengatur sistem analitik yang kuat dan dashboard pelaporan yang disesuaikan untuk melacak kinerja dan memberikan wawasan yang dapat ditindaklanjuti.</p></li>
+                            <li><p><strong>Ethical Marketing Guidelines:</strong> Memberikan panduan tentang praktik pemasaran digital yang etis dan bertanggung jawab, membangun kepercayaan dan transparansi dengan audiens.</p></li>
+                            <li><p><strong>Legal Compliance Consulting:</strong> Memastikan semua aktivitas pemasaran digital Anda mematuhi peraturan hukum yang berlaku, termasuk privasi data dan perlindungan konsumen.</p></li>
+                            <!-- Duplikasi konten untuk memastikan scroll aktif -->
+                            <li><p><strong>Analisis Pasar & Kompetitor:</strong> Melakukan penelitian mendalam tentang tren pasar, perilaku konsumen, dan strategi pesaing untuk mengidentifikasi peluang dan ancadaan, serta memberikan dasar yang kuat untuk strategi digital Anda.</p></li>
+                            <li><p><strong>Perencanaan Strategi Digital Komprehensif:</strong> Mengembangkan rencana strategis yang holistik untuk mencapai tujuan bisnis Anda di dunia digital, mencakup semua aspek dari SEO hingga media sosial, email, dan iklan berbayar.</p></li>
+                        </ul>
+                    </div>
+                    <div class="flex justify-between mt-6 px-4">
+                        <button class="prev-btn service-slide-button"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button class="next-btn service-slide-button"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <button class="cart-button mt-4 mx-auto block">
+                        <i class="fa-solid fa-cart-shopping mr-2"></i>
+                        Keranjang
+                    </button>
+                </div>
+            </div>
+            <!-- Pesan Tidak Ada Hasil Pencarian -->
+            <div id="noSearchResults" class="hidden">
+                <p>Tidak ada hasil yang ditemukan untuk pencarian Anda.</p>
+            </div>
+            <!-- Kontainer untuk navigasi hasil pencarian -->
+            <div id="matchNavigation" class="hidden flex justify-center space-x-4 mt-4">
+                <button id="prevMatchButton" class="slide-button">
+                    <i class="fa-solid fa-chevron-up mr-2"></i> Sebelumnya
+                </button>
+                <button id="nextMatchButton" class="slide-button">
+                    Berikutnya <i class="fa-solid fa-chevron-down ml-2"></i>
+                </button>
+            </div>
+            <!-- Kontainer untuk respons AI -->
+            <div id="aiResponseContainer" class="hidden mt-4 p-4 bg-blue-100 rounded-lg shadow-md text-blue-800">
+                <p id="aiResponseText"></p>
+                <div id="aiLoadingSpinner" class="hidden mt-2 text-center">
+                    <i class="fa-solid fa-spinner fa-spin text-blue-600 text-2xl"></i> Memuat AI ...
+                </div>
+            </div>
+            <div id="layanan-cta-buttons" class="mt-16 flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="https://wa.me/6285799428700" target="_blank" rel="noopener noreferrer" class="inline-block bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition duration-300 main-cta-button">
+                    <i class="fa-brands fa-whatsapp mr-2"></i> Order Sekarang!
+                </a>
+                <a href="https://docs.google.com/spreadsheets/d/1FiehHGJy7szAdXcQTJ8_GRKLkP5hj09BfR05cV8DxGM/edit?gid=1860034950#gid=1860034950" target="_blank" rel="noopener noreferrer" class="inline-block bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition duration-300 main-cta-button">
+                    <i class="fa-solid fa-file-invoice-dollar mr-2"></i> Lihat Pricelist
+                </a>
+                <!-- Mengarahkan tombol FAQ ke bagian #faq -->
+                <a href="#faq" class="inline-block bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition duration-300 main-cta-button">
+                    <i class="fa-solid fa-circle-question mr-2"></i> FAQ
+                </a>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Tentang Kami -->
+    <section id="tentang" class="py-20 animated-section">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold text-gray-700 mb-8 animated-content section-heading-box" style="--animation-delay: 0s;">Tentang Kami</h2>
+            <p class="text-xl text-gray-600 mb-6 max-w-4xl mx-auto animated-content" style="--animation-delay: 0.2s;">
+                Kami adalah tim profesional yang berdedikasi dan berpengalaman luas di bidang digital marketing serta aktivasi online. Dengan pemahaman mendalam tentang dinamika pasar digital, kami berkomitmen penuh untuk memberikan solusi inovatif dan hasil terbaik yang terukur bagi setiap klien.
+            </p>
+            <p class="text-xl text-gray-600 max-w-4xl mx-auto animated-content" style="--animation-delay: 0.4s;">
+                Visi kami adalah menjadi mitra terpercaya Anda dalam mewujudkan kesuksesan digital. Misi kami adalah memberdayakan bisnis Anda dengan strategi yang cerdas, kampanye yang berdampak, dan eksekusi yang sempurna.
+            </p>
+        </div>
+    </section>
+
+    <!-- Bagian FAQ (Pertanyaan yang Sering Diajukan) -->
+    <section id="faq" class="py-20 bg-gray-50 animated-section">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold text-gray-700 mb-12 animated-content section-heading-box" style="--animation-delay: 0s;">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+            <div class="max-w-3xl mx-auto">
+                <!-- FAQ Item 1 -->
+                <details class="faq-item animated-content" style="--animation-delay: 0.2s;">
+                    <summary>
+                        Apa saja jenis layanan marketing online yang Anda tawarkan?
+                    </summary>
+                    <div class="faq-content">
+                        Kami menawarkan berbagai layanan marketing online termasuk Optimasi SEO, Manajemen Media Sosial & Konten, Iklan Digital (Google Ads, Facebook Ads, Instagram Ads), Strategi Konten Marketing, dan Analisis Data & Pelaporan.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 2 -->
+                <details class="faq-item animated-content" style="--animation-delay: 0.3s;">
+                    <summary>
+                        Bagaimana jasa buzzer dan influencer dapat membantu bisnis saya?
+                    </summary>
+                    <div class="faq-content">
+                        Jasa buzzer dan influencer kami dapat secara cepat meningkatkan brand awareness, meningkatkan engagement kampanye, membantu manajemen reputasi online, dan menciptakan tren viral untuk produk atau layanan Anda.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 3 -->
+                <details class="faq-item animated-content" style="--animation-delay: 0.4s;">
+                    <summary>
+                        Apakah Anda juga menyediakan layanan pembuatan website?
+                    </summary>
+                    <div class="faq-content">
+                        Ya, kami menyediakan layanan pengembangan website mulai dari Pembuatan Website Landing Page, Desain & Pengembangan E-commerce, hingga Website Perusahaan Profesional. Kami juga fokus pada Optimasi Kecepatan Website dan Integrasi Sistem.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 4 -->
+                <details class="faq-item animated-content" style="--animation-delay: 0.5s;">
+                    <summary>
+                        Bagaimana cara menghubungi Exha Buzzer untuk konsultasi?
+                    </summary>
+                    <div class="faq-content">
+                        Anda dapat menghubungi kami melalui email di exhamanagemen@gmail.com, WhatsApp di +62 8579-9428-700, atau mengisi formulir kontak yang tersedia di bagian 'Kontak' website ini.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 5 -->
+                <details class="faq-item animated-content" style="--animation-delay: 0.6s;">
+                    <summary>
+                        Berapa biaya layanan Anda?
+                    </summary>
+                    <div class="faq-content">
+                        Untuk detail biaya layanan, Anda dapat melihat pricelist lengkap kami dengan mengklik tombol "Lihat Pricelist" di bagian Layanan, atau menghubungi kami langsung untuk penawaran kustom sesuai kebutuhan bisnis Anda.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Testimoni -->
+    <section id="testimoni" class="py-20 bg-blue-50 animated-section">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold text-blue-700 mb-12 animated-content" style="--animation-delay: 0s;">Apa Kata Klien Kami?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimoni 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 animated-content" style="--animation-delay: 0.2s;">
+                    <p class="text-lg text-gray-700 mb-6 italic">"Layanan marketing online dari Exha Buzzer benar-benar mengubah bisnis kami! Penjualan naik signifikan dan brand awareness kami meningkat pesat. Timnya sangat profesional dan responsif."</p>
+                    <div class="flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="font-semibold text-blue-600">- Budi Santoso</p>
+                    <p class="text-sm text-gray-500">CEO, PT Maju Bersama</p>
+                </div>
+                <!-- Testimoni 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 animated-content" style="--animation-delay: 0.4s;">
+                    <p class="text-lg text-gray-700 mb-6 italic">"Sebagai influencer, saya sangat menghargai kolaborasi dengan Exha Buzzer. Mereka mengatur kampanye dengan sangat terstruktur dan komunikasinya lancar. Hasilnya luar biasa!"</p>
+                    <div class="flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star-half-stroke text-yellow-400"></i>
+                    </div>
+                    <p class="font-semibold text-blue-600">- Clara Wijaya</p>
+                    <p class="text-sm text-gray-500">Lifestyle Influencer</p>
+                </div>
+                <!-- Testimoni 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 animated-content" style="--animation-delay: 0.6s;">
+                    <p class="text-lg text-gray-700 mb-6 italic">"Website baru kami sangat responsif dan desainnya modern. Tim Exha Buzzer memahami visi kami dengan sempurna dan memberikan hasil yang melebihi ekspektasi. Sangat direkomendasikan!"</p>
+                    <div class="flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star-half-stroke text-yellow-400"></i>
+                    </div>
+                    <p class="font-semibold text-blue-600">- David Lim</p>
+                    <p class="text-sm text-gray-500">Pemilik, Kedai Kopi Aroma</p>
+                </div>
+                <!-- Testimoni 4 (Opsional, untuk mengisi grid) -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 animated-content" style="--animation-delay: 0.8s;">
+                    <p class="text-lg text-gray-700 mb-6 italic">"Konsultasi strategi digital dari Exha Buzzer sangat insightful. Mereka membantu kami merumuskan langkah-langkah yang jelas untuk pertumbuhan online. Investasi yang sangat berharga!"</p>
+                    <div class="flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        <i class="fa-solid fa-star-half-stroke text-yellow-400"></i>
+                    </div>
+                    <p class="font-semibold text-blue-600">- Sarah Dewi</p>
+                    <p class="text-sm text-gray-500">Digital Marketing Manager</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Kontak -->
+    <section id="kontak" class="py-20 text-gray-700 animated-section">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-8 animated-content section-heading-box" style="--animation-delay: 0s;">Hubungi Kami</h2>
+            <p class="text-xl mb-10 animated-content" style="--animation-delay: 0.2s;">Siap untuk meningkatkan bisnis Anda? Jangan ragu hubungi kami!</p>
+
+            <div class="flex flex-col md:flex-row justify-center items-center md:space-x-8 space-y-8 md:space-y-0 mb-12 animated-content" style="--animation-delay: 0.4s;">
+                <!-- Tautan Email: Ikon dan teks kini dapat diklik bersamaan -->
+                <div class="flex items-center text-lg">
+                    <a href="mailto:exhamanagemen@gmail.com" class="text-blue-600 hover:underline flex items-center">
+                        <i class="fa-solid fa-envelope fa-bounce fa-2xl mr-3" style="color: #0a0a0a;"></i>
+                        <span>exhamanagemen@gmail.com</span>
+                    </a>
+                </div>
+                <!-- Tautan WhatsApp: Ikon dan teks kini dapat diklik bersamaan -->
+                <div class="flex items-center text-lg">
+                    <a href="https://wa.me/6285799428700" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline flex items-center">
+                        <i class="fa-brands fa-whatsapp fa-shake fa-2xl mr-3" style="color: #63E6BE;"></i>
+                        <span>+62 8579-9428-700</span>
+                    </a>
+                </div>
+                <!-- Tautan Lokasi: Ikon dan teks kini dapat diklik bersamaan -->
+                <div class="flex items-center text-lg">
+                    <a href="https://www.google.com/maps?q=Kabupaten+Sleman,+Daerah+Istimewa+Yogyakarta" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline flex items-center">
+                        <i class="fa-solid fa-map-location-dot fa-beat-fade fa-2xl mr-3" style="color: #e01f1f;"></i>
+                        <span>Kab. Sleman, Yogyakarta, Indonesia</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Formulir Kontak - Dikembalikan ke kondisi simulasi -->
+            <form id="contact-form" class="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-xl text-left animated-content" style="--animation-delay: 0.6s;">
+                <div class="mb-6">
+                    <label for="name" class="block text-gray-700 text-lg font-bold mb-2">Nama Lengkap:</label>
+                    <!-- Atribut 'name' dihapus karena tidak lagi dikirim ke server -->
+                    <input type="text" id="name" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Masukkan nama Anda" required>
+                    <p id="name-error" class="text-red-500 text-sm mt-1 hidden">Nama tidak boleh kosong.</p>
+                </div>
+                <div class="mb-6">
+                    <label for="email" class="block text-gray-700 text-lg font-bold mb-2">Email Anda:</label>
+                    <!-- Atribut 'name' dihapus karena tidak lagi dikirim ke server -->
+                    <input type="email" id="email" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Masukkan email Anda" required>
+                    <p id="email-error" class="text-red-500 text-sm mt-1 hidden">Masukkan email yang valid.</p>
+                </div>
+                <div class="mb-6">
+                    <label for="message" class="block text-gray-700 text-lg font-bold mb-2">Pesan Anda:</label>
+                    <!-- Atribut 'name' dihapus karena tidak lagi dikirim ke server -->
+                    <textarea id="message" rows="6" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y" placeholder="Tulis pesan Anda di sini..." required></textarea>
+                    <p id="message-error" class="text-red-500 text-sm mt-1 hidden">Pesan tidak boleh kosong.</p>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition duration-300 hover:scale-105">
+                        Kirim Pesan
+                    </button>
+                    <p id="form-success" class="text-green-600 text-lg mt-4 hidden">Pesan Anda telah berhasil dikirim!</p>
+                </div>
+            </form>
+
+            <!-- Social Media Icons (now includes game icon below the existing ones) -->
+            <div class="mt-12 flex flex-col items-center animated-content" style="--animation-delay: 0.8s;">
+                <div class="flex justify-center space-x-6 mb-4 relative"> <!-- Added relative for pop-up positioning -->
+                    <a href="https://www.instagram.com/jasabuzzer.exha?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-icon-link instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@exha_buzz?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="social-icon-link tiktok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                    <a href="https://x.com/JasaBuzzerExha" target="_blank" rel="noopener noreferrer" class="social-icon-link x">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+                    <a href="https://linktr.ee/exhawavegroup" target="_blank" rel="noopener noreferrer" class="social-icon-link linktree">
+                        <i class="fa-solid fa-tree"></i> <!-- Menggunakan ikon pohon untuk Linktree -->
+                    </a>
+                    <a href="https://www.linkedin.com/in/exha-buzzer-56b88b337" target="_blank" rel="noopener noreferrer" class="social-icon-link linkedin">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <!-- New Game Icon with specific animation class, now on its own line/below -->
+                <div class="relative"> <!-- Wrapper for game icon and its popup -->
+                    <a href="#" id="gameIconContact" class="social-icon-link game-icon-link-animated mt-2"> <!-- Added mt-2 for spacing from row above -->
+                        <i class="fa-solid fa-gamepad"></i>
+                    </a>
+                    <!-- Main Game Pop-up -->
+                    <div id="gameMainPopup" class="game-popup">
+                        <div id="gameOption" class="game-popup-item relative group"> <!-- Added relative and group for sub-popup positioning -->
+                            <i class="fa-solid fa-gamepad"></i> <span class="popup-item-label">Game</span>
+                            <!-- Sub-Game Pop-up (for games) - Nested inside "Game" option -->
+                            <div id="subGamePopup" class="game-popup sub-popup">
+                                <a href="https://www.google.com/search?q=pacman+google" target="_blank" rel="noopener noreferrer" class="game-popup-item">
+                                    <span class="pacman-icon"></span>
+                                </a>
+                                <a href="https://www.google.com/search?q=tic+tac+toe+google" target="_blank" rel="noopener noreferrer" class="game-popup-item">
+                                    <i class="fa-solid fa-grip tictactoe-icon"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div id="moreFeaturesOption" class="game-popup-item relative group">
+                            <i class="fa-solid fa-ellipsis"></i> <span class="popup-item-label">More Features</span>
+                            <!-- Sub-More Features Pop-up (for additional features) -->
+                            <div id="moreFeaturesSubPopup" class="game-popup sub-popup">
+                                <a href="https://neal.fun/deep-sea/" target="_blank" rel="noopener noreferrer" class="game-popup-item">
+                                    <i class="fa-solid fa-water sea-icon"></i>
+                                </a>
+                                <a href="https://neal.fun/size-of-space/" target="_blank" rel="noopener noreferrer" class="game-popup-item">
+                                    <i class="fa-solid fa-sun sun-icon"></i>
+                                </a>
+                                <a href="https://radio.garden/visit/kudus/HmDX6tyT" target="_blank" rel="noopener noreferrer" class="game-popup-item">
+                                    <i class="fa-solid fa-radio radio-icon"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Footer -->
+    <footer class="bg-gray-800 text-white p-6 text-center">
+        <div class="container mx-auto">
+            <p>&copy; 2025 Marketing Online & Buzzer | Exha Group. Indonesia.</p>
+        </div>
+    </footer>
+
+    <!-- Tombol Kembali ke Atas -->
+    <button id="back-to-top" aria-label="Kembali ke atas">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Widget WhatsApp Floating -->
+    <a href="https://wa.me/6285799428700" target="_blank" rel="noopener noreferrer" class="whatsapp-float">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Cart Modal Pop-up -->
+    <div id="cartModal" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center z-[2000] hidden">
+        <div class="bg-white p-8 rounded-lg shadow-xl max-w-md w-full relative">
+            <button id="closeCartModal" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-2xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">Keranjang Anda</h3>
+            <div class="modal-content">
+                <!-- Konten keranjang akan dimuat di sini, saat ini kosong -->
+                <p class="text-gray-600">Keranjang Anda kosong.</p>
+            <div id="cartEmailStatus" class="mt-3 text-green-600 text-sm"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof emailjs !== "undefined" && emailjs.init) {
+    emailjs.init("qe8SCPraNEx2KYLm0");
+}
+            // --- Fungsionalitas Header Sticky ---
+            const header = document.getElementById('main-header');
+            const body = document.body; // Referensi ke elemen body
+            let headerOffset = header.offsetTop;
+            let headerHeight = header.offsetHeight; // Dapatkan tinggi header awal
+
+            /**
+             * Fungsi untuk mengelola perilaku header sticky.
+             * Menambahkan/menghapus kelas 'sticky-header' dan menyesuaikan padding body
+             * untuk mencegah lompatan konten saat header menjadi tetap.
+             */
+            function stickyHeader() {
+                if (window.pageYOffset > headerOffset) {
+                    header.classList.add('sticky-header');
+                    // Tambahkan padding ke body untuk mencegah lompatan konten
+                    body.style.paddingTop = headerHeight + 'px';
+                } else {
+                    header.classList.remove('sticky-header');
+                    // Hapus padding saat header tidak sticky
+                    body.style.paddingTop = '0';
+                }
+            }
+
+            // Perbarui tinggi header dan offset jika jendela diubah ukurannya atau konten berubah
+            window.addEventListener('resize', () => {
+                headerOffset = header.offsetTop; // Hitung ulang offset untuk perilaku sticky
+                headerHeight = header.offsetHeight; // Hitung ulang tinggi untuk padding body
+                stickyHeader(); // Terapkan kembali status sticky jika perlu setelah pengubahan ukuran
+            });
+
+            // Tambahkan event listener gulir untuk mengaktifkan header sticky
+            window.addEventListener('scroll', stickyHeader);
+
+            // --- Fungsionalitas Tombol Kembali ke Atas ---
+            const backToTopButton = document.getElementById('back-to-top');
+            // Definisikan bagian-bagian dalam urutan dari atas ke bawah
+            const sections = ['beranda', 'layanan', 'tentang', 'faq', 'testimoni', 'kontak'].map(id => document.getElementById(id)); 
+
+            /**
+             * Fungsi untuk menampilkan/menyembunyikan tombol kembali ke atas berdasarkan posisi gulir.
+             * Menambahkan kelas 'show' untuk menampilkan dan kelas 'hide' untuk efek fade-out.
+             */
+            window.addEventListener('scroll', function() {
+                // Tampilkan tombol saat digulir ke bawah lebih dari 200px
+                if (window.pageYOffset > 200) {
+                    backToTopButton.classList.add('show'); 
+                    backToTopButton.classList.remove('hide');
+                } else {
+                    backToTopButton.classList.remove('show');
+                    backToTopButton.classList.add('hide'); // Tambahkan kelas hide untuk animasi fade out
+                }
+            });
+
+            // Event listener untuk mengklik tombol kembali ke atas
+            backToTopButton.addEventListener('click', function() {
+                let currentSectionIndex = -1;
+                // Tentukan bagian yang sedang terlihat
+                // Kita melewati bagian dari bawah ke atas untuk menemukan yang pertama yang sebagian besar terlihat
+                for (let i = sections.length - 1; i >= 0; i--) {
+                    const section = sections[i];
+                    // Periksa apakah bagian atas bagian terlihat DAN berada di dalam viewport saat ini, dengan sedikit offset
+                    // Menggunakan offsetTop dan clientHeight untuk pemeriksaan posisi yang lebih Andal
+                    const rect = section.getBoundingClientRect();
+                    // Anggap suatu bagian "saat ini" jika bagian atasnya berada di dalam viewport dan belum sepenuhnya digulir
+                    if (rect.top <= (window.innerHeight / 2) && rect.bottom > 0) {
+                        currentSectionIndex = i;
+                        break;
+                    }
+                }
+
+                let targetScrollPosition = 0; // Default ke bagian atas halaman
+
+                if (currentSectionIndex > 0) {
+                    // Jika bukan bagian pertama, gulir ke bagian sebelumnya
+                    const previousSection = sections[currentSectionIndex - 1];
+                    targetScrollPosition = previousSection.offsetTop - header.offsetHeight; // Sesuaikan untuk header sticky
+                    // Pastikan target tidak negatif
+                    if (targetScrollPosition < 0) {
+                        targetScrollPosition = 0;
+                    }
+                } else {
+                    // Jika di bagian pertama atau tidak ditemukan, pergi ke bagian paling atas
+                    targetScrollPosition = 0;
+                }
+
+                window.scrollTo({
+                    top: targetScrollPosition,
+                    behavior: 'smooth' // Animasi gulir halus
+                });
+            });
+
+            // --- Validasi Formulir Kontak ---
+            const contactForm = document.getElementById('contact-form');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const messageInput = document.getElementById('message');
+
+            const nameError = document.getElementById('name-error');
+            const emailError = document.getElementById('email-error');
+            const messageError = document.getElementById('message-error');
+            const formSuccess = document.getElementById('form-success');
+
+            // Event listener untuk pengiriman formulir
+            contactForm.addEventListener('submit', function(event) {
+                event.preventDefault(); // Mencegah pengiriman formulir default untuk menangani validasi secara manual
+
+                let isValid = true; // Bendera untuk melacak validitas formulir
+
+                // Reset semua pesan error dan pesan sukses
+                nameError.classList.add('hidden');
+                emailError.classList.add('hidden');
+                messageError.classList.add('hidden');
+                formSuccess.classList.add('hidden'); // Sembunyikan pesan sukses sebelumnya
+
+                // Validasi kolom Nama
+                if (nameInput.value.trim() === '') {
+                    nameError.classList.remove('hidden');
+                    isValid = false;
+                }
+
+                // Validasi kolom Email menggunakan pola regex
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(emailInput.value.trim())) {
+                    emailError.classList.remove('hidden');
+                    isValid = false;
+                }
+
+                // Validasi kolom Pesan
+                if (messageInput.value.trim() === '') {
+                    messageError.classList.remove('hidden');
+                    isValid = false;
+                }
+
+                if (isValid) {
+                    // Jika formulir valid, simulasikan pengiriman
+                    console.log('Formulir berhasil dikirim!');
+                    console.log('Nama:', nameInput.value.trim());
+                    console.log('Email:', emailInput.value.trim());
+                    console.log('Pesan:', messageInput.value.trim());
+
+                    // Tampilkan pesan sukses
+                    formSuccess.classList.remove('hidden');
+
+                    // Kosongkan kolom formulir
+                    nameInput.value = '';
+                    emailInput.value = '';
+                    messageInput.value = '';
+                } else {
+                    // Jika validasi gagal, log pesan (pesan error sudah ditampilkan di UI)
+                    console.log('Validasi formulir gagal. Harap periksa kolom.');
+                }
+            });
+
+            // --- Animasi Gulir (Intersection Observer) ---
+            // Dapatkan semua bagian (section) yang ingin dianimasikan
+            const animatedSections = document.querySelectorAll('.animated-section');
+
+            // Buat Observer untuk memantau kapan elemen masuk/keluar viewport
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    // Dapatkan semua elemen konten di dalam section ini yang memiliki kelas 'animated-content'
+                    const animatedContents = entry.target.querySelectorAll('.animated-content');
+                    
+                    if (entry.isIntersecting) {
+                        // Jika section masuk ke dalam viewport
+                        animatedContents.forEach(content => {
+                            // Tambahkan kelas 'animated-active' untuk memicu animasi
+                            content.classList.add('animated-active');
+                        });
+                    } else {
+                        // Jika section keluar dari viewport
+                        animatedContents.forEach(content => {
+                            content.classList.remove('animated-active');
+                        });
+                    }
+                });
+            }, {
+                threshold: 0.2 // Animasi akan dimulai saat 20% dari elemen terlihat
+            });
+
+            // Amati setiap section yang ingin dianimasikan
+            animatedSections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // --- Tambahan untuk Navigasi Cepat (Gulir Halus) ---
+            // Saat klik tautan navigasi, pastikan animasi terpicu
+            document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault(); // Mencegah perilaku default tautan
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+
+                    if (targetSection) {
+                        // Hapus kelas animasi dari semua elemen konten di bagian target
+                        // Ini memastikan animasi akan diputar ulang jika diklik lagi
+                        const targetContents = targetSection.querySelectorAll('.animated-content');
+                        targetContents.forEach(content => {
+                            content.classList.remove('animated-active');
+                        });
+
+                        // Lakukan gulir halus
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+
+                        // Tambahkan animasi setelah sedikit penundaan, agar gulir halus sempat terjadi
+                        // Penundaan ini memungkinkan Intersection Observer untuk mendeteksi,
+                        // atau secara langsung memicu animasi.
+                        setTimeout(() => {
+                             targetContents.forEach(content => {
+                                content.classList.add('animated-active');
+                            });
+                        }, 500); // Sesuaikan delay ini jika perlu (misalnya 500ms)
+                    }
+                });
+            });
+
+            // --- Gulir Horizontal dengan Tombol untuk Kartu Layanan ---
+            document.querySelectorAll('.service-card').forEach(card => {
+                const scrollWrapper = card.querySelector('.scroll-wrapper');
+                const ul = card.querySelector('ul'); 
+                const prevBtn = card.querySelector('.prev-btn');
+                const nextBtn = card.querySelector('.next-btn');
+
+                let scrollDistance = 0;
+
+                // Fungsi untuk mengatur jarak gulir yang benar berdasarkan lebar item dan celah
+                const calculateScrollDistance = () => {
+                    const firstLi = ul.querySelector('li');
+                    if (firstLi) {
+                        // Hitung jarak gulir berdasarkan lebar item daftar termasuk padding dan border
+                        // Menganggap celah 1rem adalah 16px, seperti yang didefinisikan di CSS.
+                        // Kita menggunakan firstLi.getBoundingClientRect().width untuk mendapatkan lebar render yang tepat
+                        scrollDistance = firstLi.getBoundingClientRect().width + 16; 
+                    } else {
+                        // Fallback jika tidak ada LI, gulirkan lebar wrapper
+                        scrollDistance = scrollWrapper.clientWidth;
+                    }
+                };
+
+                // Fungsi untuk memperbarui status tombol (dinonaktifkan/diaktifkan)
+                const updateButtonStates = () => {
+                    // Nonaktifkan tombol 'Sebelumnya' jika di awal area gulir
+                    // Menggunakan toleransi kecil (5px) untuk perbandingan floating point untuk menangani perbedaan rendering sub-piksel
+                    prevBtn.disabled = scrollWrapper.scrollLeft <= 5; 
+
+                    // Nonaktifkan tombol 'Berikutnya' jika di akhir area gulir
+                    // Bandingkan (posisi gulir saat ini + lebar terlihat) dengan lebar total yang dapat digulir dari UL
+                    // Sesuaikan dengan toleransi kecil untuk memperhitungkan rendering sub-piksel
+                    nextBtn.disabled = (scrollWrapper.scrollLeft + scrollWrapper.clientWidth) >= (ul.scrollWidth - 5);
+                };
+
+                // Pengaturan awal saat halaman dimuat
+                calculateScrollDistance(); // Hitung jarak gulir awal
+                updateButtonStates(); // Panggil pada awalnya untuk mengatur status yang benar
+
+                // Event listener untuk mengklik tombol 'Berikutnya'
+                nextBtn.addEventListener('click', () => {
+                    scrollWrapper.scrollBy({
+                        left: scrollDistance, // Gulir dengan jarak yang ditentukan (satu "halaman" / item penuh)
+                        behavior: 'smooth' // Animasi gulir halus
+                    });
+                    // Perbarui status tombol setelah penundaan singkat untuk memungkinkan gulir halus selesai
+                    setTimeout(updateButtonStates, 500); 
+                });
+
+                // Event listener untuk mengklik tombol 'Sebelumnya'
+                prevBtn.addEventListener('click', () => {
+                    scrollWrapper.scrollBy({
+                        left: -scrollDistance, // Gulir kembali dengan jarak yang ditentukan
+                        behavior: 'smooth' // Animasi gulir halus
+                    });
+                    // Perbarui status tombol setelah penundaan singkat untuk memungkinkan gulir halus selesai
+                    setTimeout(updateButtonStates, 500);
+                });
+
+                // Perbarui status tombol jika pengguna menggulir secara manual (misalnya, menggunakan trackpad di area tersembunyi)
+                scrollWrapper.addEventListener('scroll', updateButtonStates);
+
+                // Hitung ulang jarak gulir dan perbarui status tombol saat ukuran jendela diubah
+                window.addEventListener('resize', () => {
+                    calculateScrollDistance(); // Hitung ulang jarak gulir saat ukuran diubah
+                    updateButtonStates(); // Perbarui status tombol berdasarkan dimensi baru
+                });
+            });
+
+            // --- Tautan Navigasi Aktif saat Gulir ---
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sectionIds = ['beranda', 'layanan', 'tentang', 'faq', 'testimoni', 'kontak']; 
+
+            function highlightNavLink() {
+                let currentActiveSection = null;
+                const headerOffsetHeight = document.getElementById('main-header').offsetHeight;
+                // Tambahkan offset kecil (misalnya, 10px) ke posisi gulir untuk memicu bagian lebih awal
+                const scrollPosition = window.scrollY + headerOffsetHeight + 10; 
+
+                // Ulangi bagian dari bawah ke atas
+                for (let i = sectionIds.length - 1; i >= 0; i--) {
+                    const section = document.getElementById(sectionIds[i]);
+                    if (section) {
+                        const sectionTop = section.offsetTop;
+                        const sectionHeight = section.offsetHeight;
+
+                        // Periksa apakah posisi gulir saat ini berada di dalam batas bagian
+                        if (scrollPosition >= sectionTop && scrollPosition < (sectionTop + sectionHeight)) {
+                            currentActiveSection = sectionIds[i];
+                            break; // Ditemukan bagian aktif, keluar dari loop
+                        }
+                    }
+                }
+
+                // Hapus kelas 'active' dari semua tautan
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                });
+
+                // Tambahkan kelas 'active' ke tautan yang sesuai
+                if (currentActiveSection) {
+                    const activeLink = document.querySelector(`.nav-link[href="#${currentActiveSection}"]`);
+                    if (activeLink) {
+                        activeLink.classList.add('active');
+                    }
+                }
+            }
+
+            // Tambahkan event listener gulir untuk memperbarui tautan navigasi aktif
+            window.addEventListener('scroll', highlightNavLink);
+
+            // Panggil sekali saat dimuat untuk mengatur tautan aktif awal
+            highlightNavLink(); 
+
+            // --- Fungsionalitas Pencarian ---
+            const searchInput = document.getElementById('searchInput');
+            const searchButton = document.getElementById('searchButton');
+            const voiceSearchButton = document.getElementById('voiceSearchButton'); 
+            const allSections = document.querySelectorAll('section'); 
+            const serviceCards = document.querySelectorAll('.service-card'); 
+            const noSearchResultsMessage = document.getElementById('noSearchResults');
+            const searchResultsSuggestions = document.getElementById('searchResultsSuggestions');
+            const aiResponseContainer = document.getElementById('aiResponseContainer');
+            const aiResponseText = document.getElementById('aiResponseText');
+            const aiLoadingSpinner = document.getElementById('aiLoadingSpinner');
+            const matchNavigation = document.getElementById('matchNavigation');
+            const prevMatchButton = document.getElementById('prevMatchButton');
+            const nextMatchButton = document.getElementById('nextMatchButton');
+
+            // Global array to keep track of elements that were highlighted
+            let highlightedElements = [];
+            let currentMatches = []; // Array to store all currently highlighted elements
+            let currentMatchIndex = -1; // Current index in currentMatches
+            let searchableHeadings = []; // Deklarasi global untuk searchableHeadings
+
+            /**
+             * Fungsi untuk memperbarui indeks konten yang dapat dicari dari DOM.
+             * Ini akan dipanggil saat DOM dimuat dan setiap kali pencarian dilakukan.
+             */
+            function updateSearchableContentIndex() {
+                searchableHeadings = Array.from(document.querySelectorAll('h2, h3, p, li, summary, .faq-content')) // Sertakan lebih banyak elemen untuk saran
+                                        .map(el => el.textContent.trim())
+                                        .filter(text => text.length > 0);
+                // Hapus duplikat jika ada
+                searchableHeadings = [...new Set(searchableHeadings)];
+            }
+
+
+            /**
+             * Menggulir ke elemen yang disorot saat ini dan memperbarui status tombol navigasi.
+             */
+            function scrollToCurrentMatch() {
+                if (currentMatches.length > 0 && currentMatchIndex >= 0 && currentMatchIndex < currentMatches.length) {
+                    const targetElement = currentMatches[currentMatchIndex];
+                    const headerHeight = document.getElementById('main-header').offsetHeight;
+                    const offsetPosition = targetElement.offsetTop - headerHeight - 20;
+
+                    window.scrollTo({
+                        top: offsetPosition > 0 ? offsetPosition : 0,
+                        behavior: 'smooth'
+                    });
+
+                    // Tambahkan efek visual fokus pada elemen yang disorot saat ini
+                    highlightedElements.forEach(el => {
+                        el.style.outline = '';
+                        el.style.outlineOffset = '';
+                    });
+                    targetElement.style.outline = '2px solid #3b82f6';
+                    targetElement.style.outlineOffset = '2px';
+
+                    // Pastikan FAQ terbuka jika elemen ada di dalamnya
+                    if (targetElement.closest('details')) {
+                        targetElement.closest('details').open = true;
+                    }
+                }
+            }
+
+            // Event listeners untuk navigasi next/prev
+            nextMatchButton.addEventListener('click', () => {
+                if (currentMatchIndex < currentMatches.length - 1) {
+                    currentMatchIndex++;
+                    scrollToCurrentMatch();
+                }
+            });
+
+            prevMatchButton.addEventListener('click', () => {
+                if (currentMatchIndex > 0) {
+                    currentMatchIndex--;
+                    scrollToCurrentMatch();
+                }
+            });
+
+            /**
+             * Melakukan operasi pencarian berdasarkan nilai input.
+             * Menyembunyikan bagian/kartu yang tidak cocok dengan istilah pencarian,
+             * menyorot kata kunci yang cocok, dan menggulir ke hasil pertama yang ditemukan.
+             */
+            async function performSearch(searchTermOverride = null) {
+                // Perbarui indeks pencarian setiap kali performSearch dipanggil
+                updateSearchableContentIndex();
+
+                const searchTerm = searchTermOverride !== null ? searchTermOverride.toLowerCase().trim() : searchInput.value.toLowerCase().trim();
+
+                resetSearchHighlights(); // Selalu reset highlight dan FAQ sebelum pencarian baru
+                currentMatches = []; // Reset daftar kecocokan
+                currentMatchIndex = -1; // Reset indeks
+
+                // Jika istilah pencarian kosong, reset sepenuhnya dan tampilkan semua konten
+                if (searchTerm === '') {
+                    resetSearch();
+                    return;
+                }
+
+                let resultsFound = false; 
+
+                // Tokenisasi search term: pisahkan berdasarkan spasi dan hapus duplikat atau kosong
+                const searchWords = searchTerm.split(/\s+/).filter(word => word.length > 0);
+
+                // Sembunyikan semua bagian pada awalnya, dan kemudian tampilkan yang cocok
+                allSections.forEach(section => {
+                    section.classList.add('hidden');
+                });
+                noSearchResultsMessage.classList.add('hidden'); // Sembunyikan pesan no results
+                aiResponseContainer.classList.add('hidden'); // Sembunyikan respons AI
+                matchNavigation.classList.add('hidden'); // Sembunyikan tombol navigasi hasil
+
+                // Loop melalui setiap bagian utama
+                allSections.forEach(section => {
+                    let sectionHasMatch = false; 
+
+                    // Kumpulkan semua elemen teks yang mungkin berisi konten yang dapat dicari di dalam bagian ini
+                    const elementsToSearch = section.querySelectorAll('h2, h3, p, li, summary, .faq-content'); 
+
+                    elementsToSearch.forEach(element => {
+                        const originalText = element.dataset.originalText || element.innerHTML;
+                        if (!element.dataset.originalText) {
+                            element.dataset.originalText = originalText;
+                        }
+
+                        let elementMatched = false;
+                        let tempHtml = originalText; 
+
+                        searchWords.forEach(word => {
+                            if (originalText.toLowerCase().includes(word)) {
+                                const regex = new RegExp(word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+                                tempHtml = tempHtml.replace(regex, (match) => `<mark class="highlight">${match}</mark>`);
+                                elementMatched = true; 
+                            }
+                        });
+
+                        if (elementMatched) {
+                            element.innerHTML = tempHtml;
+                            highlightedElements.push(element);
+                            currentMatches.push(element); // Tambahkan ke daftar kecocokan
+                            sectionHasMatch = true;
+                            // Jika ini adalah elemen 'details' (FAQ), pastikan terbuka
+                            if (element.tagName === 'SUMMARY' || element.classList.contains('faq-content')) {
+                                const parentDetails = element.closest('details');
+                                if (parentDetails) {
+                                    parentDetails.open = true;
+                                }
+                            }
+                        }
+                    });
+
+                    // Penanganan khusus untuk service-cards di dalam bagian 'Layanan'
+                    if (section.id === 'layanan') {
+                        serviceCards.forEach(card => {
+                            let cardHasMatch = false;
+                            const cardTextElements = card.querySelectorAll('h3, p, li'); 
+
+                            cardTextElements.forEach(element => {
+                                const originalText = element.dataset.originalText || element.innerHTML;
+                                if (!element.dataset.originalText) {
+                                    element.dataset.originalText = originalText;
+                                }
+
+                                let elementMatched = false;
+                                let tempHtml = originalText;
+
+                                searchWords.forEach(word => {
+                                    if (originalText.toLowerCase().includes(word)) {
+                                        const regex = new RegExp(word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+                                        tempHtml = tempHtml.replace(regex, (match) => `<mark class="highlight">${match}</mark>`);
+                                        elementMatched = true;
+                                    }
+                                });
+
+                                if (elementMatched) {
+                                    element.innerHTML = tempHtml;
+                                    highlightedElements.push(element);
+                                    currentMatches.push(element); // Tambahkan ke daftar kecocokan
+                                    cardHasMatch = true;
+                                }
+                            });
+                            
+                            if (cardHasMatch) {
+                                card.classList.remove('hidden');
+                                sectionHasMatch = true; 
+                            } else {
+                                card.classList.add('hidden');
+                            }
+                        });
+                    }
+
+                    if (sectionHasMatch) {
+                        section.classList.remove('hidden');
+                        resultsFound = true;
+                    } else {
+                        section.classList.add('hidden');
+                    }
+                });
+
+                if (resultsFound) {
+                    matchNavigation.classList.remove('hidden'); // Tampilkan tombol navigasi hasil
+                    currentMatchIndex = 0; // Mulai dari hasil pertama
+                    scrollToCurrentMatch(); // Gulir ke hasil pertama
+                } else {
+                    noSearchResultsMessage.classList.remove('hidden');
+                    // Jika tidak ada hasil, panggil AI untuk pemahaman maksud
+                    await callGeminiAPI(searchTerm);
+                }
+            }
+
+            /**
+             * Mereset semua highlight yang diterapkan dan mengembalikan konten asli.
+             * Kemudian mereset status visibilitas semua bagian.
+             */
+            function resetSearch() {
+                resetSearchHighlights(); 
+
+                allSections.forEach(section => {
+                    section.classList.remove('hidden');
+                });
+
+                serviceCards.forEach(card => {
+                    card.classList.remove('hidden');
+                });
+                
+                noSearchResultsMessage.classList.add('hidden');
+                aiResponseContainer.classList.add('hidden'); // Sembunyikan respons AI
+                aiResponseText.textContent = ''; // Kosongkan teks respons AI
+                matchNavigation.classList.add('hidden'); // Sembunyikan tombol navigasi hasil
+                searchInput.value = ''; 
+
+                currentMatches = [];
+                currentMatchIndex = -1;
+            }
+
+            /**
+             * Menghapus hanya highlight yang diterapkan pada teks.
+             */
+            function resetSearchHighlights() {
+                highlightedElements.forEach(element => {
+                    if (element.dataset.originalText) {
+                        element.innerHTML = element.dataset.originalText; 
+                    }
+                    element.style.outline = '';
+                    element.style.outlineOffset = '';
+
+                    // Tutup kembali FAQ jika sebelumnya dibuka oleh pencarian
+                    if (element.tagName === 'SUMMARY' || element.classList.contains('faq-content')) {
+                        const parentDetails = element.closest('details');
+                        if (parentDetails) {
+                            parentDetails.open = false;
+                        }
+                    }
+                });
+                highlightedElements = []; 
+            }
+
+            // --- Fungsionalitas Saran Pencarian (Autocomplete) ---
+            
+            // Panggil fungsi untuk mengisi searchableHeadings saat DOM pertama kali dimuat
+            updateSearchableContentIndex();
+
+            searchInput.addEventListener('input', function() {
+                // Perbarui searchableHeadings setiap kali input berubah (untuk saran real-time)
+                updateSearchableContentIndex();
+
+                const query = this.value.toLowerCase().trim();
+                searchResultsSuggestions.innerHTML = ''; // Bersihkan saran sebelumnya
+
+                if (query.length > 0) {
+                    const filteredSuggestions = searchableHeadings.filter(heading => 
+                        heading.toLowerCase().includes(query)
+                    ).slice(0, 5); 
+
+                        if (filteredSuggestions.length > 0) {
+                            filteredSuggestions.forEach(suggestion => {
+                                const suggestionDiv = document.createElement('div');
+                                suggestionDiv.textContent = suggestion;
+                                suggestionDiv.addEventListener('click', () => {
+                                    searchInput.value = suggestion;
+                                    searchResultsSuggestions.classList.add('hidden');
+                                    performSearch(); 
+                                });
+                                searchResultsSuggestions.appendChild(suggestionDiv);
+                            });
+                            searchResultsSuggestions.classList.remove('hidden');
+                        } else {
+                            searchResultsSuggestions.classList.add('hidden');
+                        }
+                    } else {
+                        searchResultsSuggestions.classList.add('hidden');
+                    }
+                });
+
+            // Sembunyikan saran saat klik di luar input atau saran
+            document.addEventListener('click', function(event) {
+                if (!searchInput.contains(event.target) && !searchResultsSuggestions.contains(event.target)) {
+                    searchResultsSuggestions.classList.add('hidden');
+                }
+            });
+
+            // --- Integrasi AI (Gemini) ---
+            async function callGeminiAPI(userQuery) {
+                aiResponseContainer.classList.remove('hidden');
+                aiResponseText.textContent = '';
+                aiLoadingSpinner.classList.remove('hidden');
+
+                // Ekstrak konten relevan dari halaman untuk diberikan ke AI
+                let contentForAI = '';
+                allSections.forEach(section => {
+                    // Hindari mengambil teks dari elemen script atau style
+                    const clones = section.cloneNode(true);
+                    clones.querySelectorAll('script, style, mark').forEach(el => el.remove());
+                    contentForAI += clones.textContent + '\n\n';
+                });
+
+                // Batasi panjang konten agar tidak melebihi batas token LLM
+                // Angka ini estimasi, mungkin perlu disesuaikan
+                const MAX_CONTENT_LENGTH = 10000; 
+                if (contentForAI.length > MAX_CONTENT_LENGTH) {
+                    contentForAI = contentForAI.substring(0, MAX_CONTENT_LENGTH) + '... (konten terpotong)';
+                }
+
+                let chatHistory = [];
+                chatHistory.push({ 
+                    role: "user", 
+                    parts: [{ text: `Berdasarkan konten website berikut:\n\n${contentForAI}\n\nDan pertanyaan pengguna: "${userQuery}"\n\nBerikan ringkasan singkat (maksimal 100 kata) yang secara langsung menjawab atau sangat relevan dengan pertanyaan dari konten yang disediakan. Jika tidak ada jawaban langsung, sarankan topik atau bagian yang paling relevan yang mungkin dicari pengguna, atau tawarkan bantuan lebih lanjut. JANGAN MENCIPTAKAN INFORMASI di luar konten yang diberikan. Jika tidak relevan sama sekali, katakan "Maaf, saya tidak menemukan informasi relevan."` }] 
+                });
+                
+                const payload = { contents: chatHistory };
+                const apiKey = ""; // Canvas akan menyediakan kunci API secara otomatis
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+                    
+                    if (result.candidates && result.candidates.length > 0 &&
+                        result.candidates[0].content && result.candidates[0].content.parts &&
+                        result.candidates[0].content.parts.length > 0) {
+                        const text = result.candidates[0].content.parts[0].text;
+                        aiResponseText.textContent = `Jawaban AI: ${text}`;
+                    } else {
+                        aiResponseText.textContent = 'Maaf, AI tidak dapat memberikan respons saat ini. Coba lagi nanti.';
+                        console.error('Unexpected AI response structure:', result);
+                    }
+                } catch (error) {
+                    aiResponseText.textContent = 'Terjadi kesalahan saat berkomunikasi dengan AI. Silakan coba lagi.';
+                    console.error('Error calling Gemini API:', error);
+                } finally {
+                    aiLoadingSpinner.classList.add('hidden');
+                }
+            }
+
+            // --- Fungsionalitas Penelusuran Suara (Web Speech API) ---
+            if ('webkitSpeechRecognition' in window) {
+                // Inisialisasi SpeechRecognition
+                const recognition = new webkitSpeechRecognition();
+                recognition.continuous = false; // Hanya sekali rekam
+                recognition.lang = 'id-ID'; // Mengatur bahasa ke Bahasa Indonesia
+                recognition.interimResults = false; // Hanya memberikan hasil akhir
+
+                let isRecognizing = false; // Bendera untuk melacak status rekaman
+
+                recognition.onstart = function() {
+                    isRecognizing = true;
+                    voiceSearchButton.classList.add('recording'); // Tambahkan kelas untuk indikasi rekaman
+                    console.log('Voice search started...');
+                };
+
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    searchInput.value = transcript; // Masukkan hasil ke input pencarian
+                    console.log('Voice result:', transcript);
+                    performSearch(); // Lakukan pencarian dengan hasil suara
+                };
+
+                recognition.onerror = function(event) {
+                    console.error('Speech recognition error:', event.error);
+                    // Gunakan pesan yang lebih ramah pengguna dan tidak menggunakan alert
+                    const errorMessage = document.createElement('div');
+                    errorMessage.textContent = 'Terjadi kesalahan pada penelusuran suara: ' + event.error + '. Pastikan mikrofon Anda terhubung dan berikan izin akses.';
+                    errorMessage.style.cssText = 'background-color: #f8d7da; color: #721c24; padding: 10px; border-radius: 5px; margin-top: 10px; text-align: center;';
+                    // Tambahkan pesan error ke dalam header atau area yang terlihat
+                    header.insertAdjacentElement('afterend', errorMessage);
+                    setTimeout(() => errorMessage.remove(), 5000); // Hapus pesan setelah 5 detik
+
+                    isRecognizing = false;
+                    voiceSearchButton.classList.remove('recording');
+                };
+
+                recognition.onend = function() {
+                    isRecognizing = false;
+                    voiceSearchButton.classList.remove('recording'); // Hapus kelas rekaman
+                    console.log('Voice search ended.');
+                };
+
+                voiceSearchButton.addEventListener('click', () => {
+                    if (!isRecognizing) {
+                        recognition.start(); // Mulai pengenalan suara
+                    } else {
+                        recognition.stop(); // Hentikan pengenalan suara jika sedang berjalan
+                    }
+                });
+            } else {
+                // Beri tahu pengguna jika browser tidak mendukung SpeechRecognition
+                console.warn('Web Speech API (webkitSpeechRecognition) tidak didukung di browser ini.');
+                voiceSearchButton.style.display = 'none'; // Sembunyikan tombol jika tidak didukung
+            }
+
+            // Event listener untuk pencarian (ketika mengetik atau menekan enter)
+            searchInput.addEventListener('keyup', (event) => {
+                if (event.key === 'Enter') {
+                    performSearch();
+                    searchResultsSuggestions.classList.add('hidden'); // Sembunyikan saran setelah Enter
+                } else {
+                    // Trigger suggestions on keyup
+                    const query = searchInput.value.toLowerCase().trim();
+                    searchResultsSuggestions.innerHTML = '';
+                    if (query.length > 0) {
+                        const filteredSuggestions = searchableHeadings.filter(heading => 
+                            heading.toLowerCase().includes(query)
+                        ).slice(0, 5); 
+
+                        if (filteredSuggestions.length > 0) {
+                            filteredSuggestions.forEach(suggestion => {
+                                const suggestionDiv = document.createElement('div');
+                                suggestionDiv.textContent = suggestion;
+                                suggestionDiv.addEventListener('click', () => {
+                                    searchInput.value = suggestion;
+                                    searchResultsSuggestions.classList.add('hidden');
+                                    performSearch(); 
+                                });
+                                searchResultsSuggestions.appendChild(suggestionDiv);
+                            });
+                            searchResultsSuggestions.classList.remove('hidden');
+                        } else {
+                            searchResultsSuggestions.classList.add('hidden');
+                        }
+                    } else {
+                        searchResultsSuggestions.classList.add('hidden');
+                    }
+                }
+            });
+
+            searchButton.addEventListener('click', performSearch); // Tombol cari
+
+            // Event listener untuk menghapus pencarian saat input dikosongkan secara manual
+            searchInput.addEventListener('input', () => {
+                if (searchInput.value.trim() === '') {
+                    resetSearch();
+                }
+            });
+
+            // --- Fungsionalitas Menu Hamburger ---
+            const hamburgerButton = document.getElementById('hamburgerButton');
+            const navOverlay = document.getElementById('navOverlay');
+            const closeMenuButton = document.getElementById('closeMenuButton');
+            const overlayNavLinks = navOverlay.querySelectorAll('.nav-link');
+
+            hamburgerButton.addEventListener('click', () => {
+                navOverlay.classList.add('open');
+            });
+
+            closeMenuButton.addEventListener('click', () => {
+                navOverlay.classList.remove('open');
+            });
+
+            // Tutup menu saat mengklik tautan di dalam overlay
+            overlayNavLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    navOverlay.classList.remove('open');
+                    const targetId = link.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    const headerHeight = document.getElementById('main-header').offsetHeight;
+                    if (targetSection) {
+                        const offsetPosition = targetSection.offsetTop - headerHeight - 20;
+                        window.scrollTo({
+                            top: offsetPosition > 0 ? offsetPosition : 0,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Tutup menu jika mengklik di luar area menu (di overlay itu sendiri)
+            navOverlay.addEventListener('click', (e) => {
+                if (e.target === navOverlay || !navOverlay.contains(e.target)) {
+                    navOverlay.classList.remove('open');
+                }
+            });
+
+            // --- Fungsionalitas Animasi Ikon Game dan Pop-up Berlapis ---
+            const gameIconContact = document.getElementById('gameIconContact');
+            const gameMainPopup = document.getElementById('gameMainPopup');
+            const gameOption = document.getElementById('gameOption');
+            const moreFeaturesOption = document.getElementById('moreFeaturesOption');
+            const subGamePopup = document.getElementById('subGamePopup');
+            const moreFeaturesSubPopup = document.getElementById('moreFeaturesSubPopup');
+            const pacmanLink = subGamePopup.querySelector('a[href*="pacman"]');
+            const tictactoeLink = subGamePopup.querySelector('a[href*="tic+tac+toe"]');
+
+            const seaLink = moreFeaturesSubPopup.querySelector('a[href*="deep-sea"]');
+            const sunLink = moreFeaturesSubPopup.querySelector('a[href*="size-of-space"]');
+            const radioLink = moreFeaturesSubPopup.querySelector('a[href*="radio.garden"]');
+
+            // Function to apply click animation
+            function applyClickAnimation(element) {
+                element.classList.add('clicked');
+                element.addEventListener('animationend', () => {
+                    element.classList.remove('clicked');
+                }, { once: true });
+            }
+
+
+            if (gameIconContact && gameMainPopup && gameOption && moreFeaturesOption && subGamePopup && moreFeaturesSubPopup && pacmanLink && tictactoeLink && seaLink && sunLink && radioLink) {
+                // Event listener for the main game icon
+                gameIconContact.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    applyClickAnimation(gameIconContact);
+
+                    gameMainPopup.classList.toggle('show');
+                    // Hide sub-popups when main popup is toggled
+                    subGamePopup.classList.remove('show');
+                    moreFeaturesSubPopup.classList.remove('show');
+                });
+
+                // Event listener for the "Game" option inside the main popup
+                gameOption.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    applyClickAnimation(gameOption);
+
+                    subGamePopup.classList.toggle('show');
+                    moreFeaturesSubPopup.classList.remove('show'); // Hide more features sub-popup
+                });
+
+                // Event listener for the "More Features" option
+                moreFeaturesOption.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    applyClickAnimation(moreFeaturesOption);
+
+                    moreFeaturesSubPopup.classList.toggle('show');
+                    subGamePopup.classList.remove('show'); // Hide game sub-popup
+                });
+
+                // Event listeners for individual game/feature links inside sub-popups
+                pacmanLink.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    applyClickAnimation(pacmanLink);
+                    setTimeout(() => window.open(pacmanLink.href, '_blank'), 200); // Small delay for animation
+                    gameMainPopup.classList.remove('show');
+                    subGamePopup.classList.remove('show');
+                    moreFeaturesSubPopup.classList.remove('show');
+                });
+
+                tictactoeLink.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    applyClickAnimation(tictactoeLink);
+                    setTimeout(() => window.open(tictactoeLink.href, '_blank'), 200);
+                    gameMainPopup.classList.remove('show');
+                    subGamePopup.classList.remove('show');
+                    moreFeaturesSubPopup.classList.remove('show');
+                });
+
+                seaLink.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    applyClickAnimation(seaLink);
+                    setTimeout(() => window.open(seaLink.href, '_blank'), 200);
+                    gameMainPopup.classList.remove('show');
+                    subGamePopup.classList.remove('show');
+                    moreFeaturesSubPopup.classList.remove('show');
+                });
+
+                sunLink.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    applyClickAnimation(sunLink);
+                    setTimeout(() => window.open(sunLink.href, '_blank'), 200);
+                    gameMainPopup.classList.remove('show');
+                    subGamePopup.classList.remove('show');
+                    moreFeaturesSubPopup.classList.remove('show');
+                });
+
+                radioLink.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    applyClickAnimation(radioLink);
+                    setTimeout(() => window.open(radioLink.href, '_blank'), 200);
+                    gameMainPopup.classList.remove('show');
+                    subGamePopup.classList.remove('show');
+                    moreFeaturesSubPopup.classList.remove('show');
+                });
+
+
+                // Global click listener to hide all pop-ups when clicking outside
+                document.addEventListener('click', (event) => {
+                    const isClickInsideGameIcon = gameIconContact.contains(event.target);
+                    const isClickInsideMainPopup = gameMainPopup.contains(event.target);
+                    const isClickInsideSubGamePopup = subGamePopup.contains(event.target);
+                    const isClickInsideMoreFeaturesSubPopup = moreFeaturesSubPopup.contains(event.target);
+
+                    if (!isClickInsideGameIcon && !isClickInsideMainPopup && !isClickInsideSubGamePopup && !isClickInsideMoreFeaturesSubPopup) {
+                        gameMainPopup.classList.remove('show');
+                        subGamePopup.classList.remove('show');
+                        moreFeaturesSubPopup.classList.remove('show');
+                    }
+                });
+            }
+
+            openCartModalButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        cartModal.classList.remove('hidden');
+        cartModal.classList.add('show');
+        
+        // --- PATCH: Ambil data isi konten aktif kartu layanan ---
+        // Anda perlu ganti bagian ini agar sesuai dengan konten produk aktif pada kartu
+        // Untuk demo, misal produk TikTok Followers:
+        let produkAktif = {
+            nama: "TikTok Followers",
+            platform: "tiktok",
+            harga: 14000,
+            waktu: "10-45 menit",
+            deskripsi: "Followers real akun Indonesia, aman tanpa drop.",
+            minOrder: 100
+        };
+
+        // Render form order
+        const modalContent = cartModal.querySelector('.modal-content');
+        const emailStatus = document.getElementById('cartEmailStatus');
+        modalContent.innerHTML = `
+            <form id="cartOrderForm" class="space-y-3">
+                <div>Produk: <b>${produkAktif.nama}</b></div>
+                <div>Platform: <b>${produkAktif.platform}</b></div>
+                <div>Harga: Rp${produkAktif.harga.toLocaleString()}/100</div>
+                <div>Waktu Proses: ${produkAktif.waktu}</div>
+                <div>Deskripsi: ${produkAktif.deskripsi}</div>
+                <label class="block font-semibold">Link Target Sosmed:</label>
+                <input type="text" name="link" class="w-full border rounded px-3 py-2 mb-1" placeholder="https://${produkAktif.platform}.com/..." required>
+                <label class="block font-semibold">Jumlah Order (min ${produkAktif.minOrder}):</label>
+                <input type="number" name="qty" min="${produkAktif.minOrder}" step="100" class="w-full border rounded px-3 py-2 mb-1" value="${produkAktif.minOrder}" required>
+                <div class="mb-2 font-semibold">Biaya: <span id="modalTotal" class="text-green-600">Rp${produkAktif.harga.toLocaleString()}</span></div>
+                <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded shadow">Order via WhatsApp</button>
+            </form>
+        `;
+        emailStatus.innerText = "";
+        // Hitung otomatis biaya jika qty berubah
+        const form = document.getElementById('cartOrderForm');
+        const qtyInput = form.querySelector('input[name="qty"]');
+        qtyInput.addEventListener('input', function() {
+            let jml = Number(qtyInput.value);
+            if (isNaN(jml) || jml < produkAktif.minOrder) jml = produkAktif.minOrder;
+            if (jml % 100 !== 0) jml = Math.ceil(jml / 100) * 100;
+            qtyInput.value = jml;
+            const total = produkAktif.harga * jml / 100;
+            form.querySelector('#modalTotal').innerText = 'Rp' + total.toLocaleString();
+        });
+        // Handle submit order
+        form.onsubmit = function(ev) {
+            ev.preventDefault();
+            let link = form.querySelector('input[name="link"]').value.trim();
+            let qty = Number(form.querySelector('input[name="qty"]').value);
+            let biayaTotal = produkAktif.harga * qty / 100;
+            // Validasi link harus sesuai platform!
+            const allow = {
+                instagram: /^https:\/\/(www\.)?instagram\.com\//,
+                tiktok: /^https:\/\/(www\.)?tiktok\.com\//,
+                facebook: /^https:\/\/(www\.)?facebook\.com\//,
+            };
+            if (!allow[produkAktif.platform].test(link)) {
+                emailStatus.innerText = `Berikan link target sesuai platform: ${produkAktif.platform.charAt(0).toUpperCase()+produkAktif.platform.slice(1)} (contoh: https://${produkAktif.platform}.com/...)`;
+                return false;
+            }
+            emailStatus.innerText = "Mengirim email order...";
+            // --- KIRIM EMAIL ORDER VIA EMAILJS ---
+            emailjs.send('service_u0dmxu8', 'template_080er3a', {
+                service_name: produkAktif.nama,
+                platform: produkAktif.platform,
+                price: `Rp${produkAktif.harga.toLocaleString()}/100`,
+                order_qty: qty,
+                target_link: link,
+                duration: produkAktif.waktu,
+                description: produkAktif.deskripsi,
+                order_time: (new Date()).toLocaleString('id-ID'),
+                biaya_total: 'Rp'+biayaTotal.toLocaleString()
+            }).then(function(){
+                emailStatus.innerText = "Order berhasil dikirim ke admin!";
+            }, function(err){
+                emailStatus.innerText = "Gagal mengirim email order!";
+            });
+            // --- KIRIM KE WHATSAPP ---
+            let pesan = encodeURIComponent(
+              `Halo Admin EXHA BUZZER, saya ingin order:\n`+
+              `Layanan: ${produkAktif.nama}\n`+
+              `Jumlah Order: ${qty}\nHarga: Rp${produkAktif.harga.toLocaleString()}/100\n`+
+              `Biaya Total: Rp${biayaTotal.toLocaleString()}\n`+
+              `Link Target: ${link}\nWaktu Proses: ${produkAktif.waktu}\nDeskripsi: ${produkAktif.deskripsi}\n\n`+
+              `Mohon diproses, terima kasih.`
+            );
+            setTimeout(()=>{
+                cartModal.classList.remove('show');
+                cartModal.classList.add('hidden');
+                window.open(`https://wa.me/6285799428700?text=${pesan}`,'_blank');
+            }, 700);
+            return false;
+        };
+    });
+});
+
+            closeCartModalButton.addEventListener('click', () => {
+                cartModal.classList.remove('show');
+                cartModal.classList.add('hidden');
+            });
+
+            // Close modal when clicking outside of it
+            cartModal.addEventListener('click', (event) => {
+                if (event.target === cartModal) {
+                    cartModal.classList.remove('show');
+                    cartModal.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
